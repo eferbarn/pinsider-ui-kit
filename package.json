@@ -1,0 +1,12 @@
+{
+  "name": "pinsider-uikit",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Password-protected UI kit reference for pinsider.org (static, no functions)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node scripts/test-gate.mjs"
+  }
+}

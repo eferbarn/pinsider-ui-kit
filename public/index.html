@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pinsider UI Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pinsider-kit.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234d42fc'/%3E%3Cpath d='M11 23V9h6.5a4.5 4.5 0 010 9H15' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="pd-backdrop" aria-hidden="true"></div>
+
+<header class="doc-top">
+  <div class="row" style="gap:10px">
+    <button class="pd-icon-btn doc-menu" id="menuBtn" aria-label="Open navigation">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="doc-brand" href="#top">
+      <span class="mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M7 21V3h7a6 6 0 010 12h-3"/></svg></span>
+      Pinsider <span class="section">/UI Kit</span>
+    </a>
+  </div>
+  <div class="doc-top__actions">
+    <span class="pd-pill pd-pill--muted hide-sm">v1.0 · Dark</span>
+    <a class="pd-btn pd-btn--sm pd-btn--ghost doc-dl" href="/assets/pinsider-kit.css" download>Download CSS</a>
+    <button class="pd-btn pd-btn--sm pd-btn--ghost" type="button" id="lockBtn" title="Lock this site">Lock</button>
+  </div>
+</header>
+
+<div class="doc-shell" id="top">
+  <nav class="doc-side" id="side" aria-label="Sections">
+    <h4>Start</h4>
+    <a href="#intro">Introduction</a>
+    <a href="#principles">Principles</a>
+    <h4>Foundations</h4>
+    <a href="#colors">Color</a>
+    <a href="#type">Typography</a>
+    <a href="#spacing">Spacing &amp; radius</a>
+    <a href="#surfaces">Surfaces &amp; glass</a>
+    <a href="#motion">Motion</a>
+    <h4>Components</h4>
+    <a href="#buttons">Buttons</a>
+    <a href="#pills">Pills &amp; badges</a>
+    <a href="#forms">Form controls</a>
+    <a href="#navigation">Navigation &amp; tabs</a>
+    <a href="#cards">Cards &amp; notices</a>
+    <a href="#rows">Rows &amp; leaderboards</a>
+    <a href="#lists">Lists &amp; key–value</a>
+    <a href="#status">Progress &amp; status</a>
+    <a href="#overlays">Toast &amp; modal</a>
+    <h4>Data display</h4>
+    <a href="#figures">Stat figures</a>
+    <a href="#charts">Charts</a>
+    <a href="#shares">Share map</a>
+    <a href="#pools">Pool split &amp; tiers</a>
+    <a href="#formula">Formula &amp; records</a>
+    <h4>Page patterns</h4>
+    <a href="#p-statistics">Statistics</a>
+    <a href="#p-history">History</a>
+    <a href="#p-epoch">Epoch detail</a>
+    <a href="#p-creator">Creator profile</a>
+    <h4>Use it</h4>
+    <a href="#tokens">Tokens &amp; install</a>
+  </nav>
+
+  <main class="doc-main">
+
+    <!-- ============ INTRO ============ -->
+    <section class="doc-hero" id="intro">
+      <span class="pd-pill">Design system</span>
+      <h1 class="pd-display" style="margin:14px 0 12px">A short field guide to the <em>Pinsider</em> interface</h1>
+      <p class="pd-body">Pinsider is a dark, glassy dashboard for a creator campaign: violet light on near-black, numbers set in mono, and every surface a soft frosted card. This page lists the tokens, components and page patterns behind it, each rebuilt as working HTML you can copy.</p>
+      <div class="meta">
+        <span class="pd-pill pd-pill--muted">Manrope + JetBrains Mono</span>
+        <span class="pd-pill pd-pill--muted">Brand #4D42FC</span>
+        <span class="pd-pill pd-pill--muted">17 color tokens</span>
+        <span class="pd-pill pd-pill--muted">Class prefix pd-</span>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="principles">
+      <header><h2 class="pd-title">Principles</h2></header>
+      <div class="grid-2">
+        <div class="pd-card"><div class="row" style="gap:12px"><span class="pd-icon-sq">01</span><b>Dark, one accent</b></div><p class="pd-body" style="margin:10px 0 0">Neutrals do the layout. Violet marks what's active, selected or yours. Green, pink and amber only carry state.</p></div>
+        <div class="pd-card"><div class="row" style="gap:12px"><span class="pd-icon-sq">02</span><b>Numbers in mono</b></div><p class="pd-body" style="margin:10px 0 0">Every amount, rank and percent uses JetBrains Mono with tabular figures, so columns line up and values don't jitter while they count.</p></div>
+        <div class="pd-card"><div class="row" style="gap:12px"><span class="pd-icon-sq">03</span><b>Glass over a grid</b></div><p class="pd-body" style="margin:10px 0 0">A faint 48px grid and violet glows sit behind frosted cards (22px blur). Depth comes from light, not from heavy borders.</p></div>
+        <div class="pd-card"><div class="row" style="gap:12px"><span class="pd-icon-sq">04</span><b>Small caps labels</b></div><p class="pd-body" style="margin:10px 0 0">Labels are 10–11px uppercase with wide tracking in a dim gray. They sit above big values, never compete with them.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ COLOR ============ -->
+    <section class="doc-sec" id="colors">
+      <header><span class="pd-pill">Foundations</span><h2 class="pd-title">Color</h2>
+        <p class="pd-body">Click any swatch to copy its variable.</p></header>
+
+      <h3>Surfaces &amp; lines</h3>
+      <div class="swatches" data-swatches="bg:#0b0b0d:Page background|panel:#141518:Card base|panel-2:#1b1c20:Raised, avatar fill|line:#26272c:Dividers|line-2:#34363c:Control borders"></div>
+
+      <h3>Text</h3>
+      <div class="swatches" data-swatches="text:#f4f4f6:Primary text|muted:#a0a3a7:Body, inactive nav|dim:#6c6f75:Labels, captions"></div>
+
+      <h3>Brand ramp</h3>
+      <div class="brand-ramp">
+        <div style="background:#201c5c;color:#bdb9ff">deep</div>
+        <div style="background:#4d42fc;color:#fff">brand</div>
+        <div style="background:#645aff;color:#fff">hover</div>
+        <div style="background:#8077ff;color:#fff">soft</div>
+        <div style="background:#bdb9ff;color:#201c5c">tint</div>
+      </div>
+      <div class="swatches" style="margin-top:12px" data-swatches="brand:#4d42fc:Primary buttons, active|brand-hover:#645aff:Hover state|brand-soft:#8077ff:Accent text, focus border|brand-tint:#bdb9ff:Pill text, links, values|brand-deep:#201c5c:Deep fills"></div>
+
+      <h3>Semantic</h3>
+      <div class="swatches" data-swatches="success:#17a781:Final, live, tier S|success-light:#5fd1b3:Up change, green code|error:#f03277:Errors, down, urgent|warning:#f5c46b:New, late, test epoch"></div>
+
+      <h3>Accent sets</h3>
+      <div class="spec-wrap"><table class="spec">
+        <tr><th>Set</th><th>Values</th><th>Used for</th></tr>
+        <tr><td>Ambassador levels</td><td><span class="pd-pill amb-tag amb-tag--1">Vanguard</span> <span class="pd-pill amb-tag amb-tag--2">Sovereign</span> <span class="pd-pill amb-tag amb-tag--3">Level 3</span></td><td>#a6e6f5 · #f8c463 · #d9a3ff on 12% fills</td></tr>
+        <tr><td>Podium</td><td><span class="pd-pill" style="color:#f5ce82;border-color:rgba(245,206,130,.55);background:rgba(245,196,107,.15)">Gold</span> <span class="pd-pill" style="color:#dee2f2;border-color:rgba(214,218,238,.5);background:rgba(222,226,242,.1)">Silver</span> <span class="pd-pill" style="color:#de9c70;border-color:rgba(222,156,112,.5);background:rgba(205,127,80,.15)">Bronze</span></td><td>Top-3 share tiles, records</td></tr>
+        <tr><td>Chart pair</td><td><span class="stats-key stats-key--back"></span> <span class="pd-mono">#5047f5</span> &nbsp; <span class="stats-key stats-key--first"></span> <span class="pd-mono">#9580f0</span></td><td>Stacked bars: came back / first time</td></tr>
+        <tr><td>Timing bands</td><td><span class="band-dot band-dot--early"></span> early <span class="band-dot band-dot--normal"></span> normal <span class="band-dot band-dot--late"></span> late <span class="band-dot band-dot--urgent"></span> urgent</td><td>When posts are applied</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ TYPE ============ -->
+    <section class="doc-sec" id="type">
+      <header><span class="pd-pill">Foundations</span><h2 class="pd-title">Typography</h2>
+        <p class="pd-body"><b style="color:var(--text)">Manrope</b> for all UI text, <b style="color:var(--text)">JetBrains Mono</b> for numbers, ranks, codes and handles in tables. Headings use −0.015em tracking.</p></header>
+      <div class="demo">
+        <div class="type-row"><div class="meta"><b>.pd-display</b>28→44px · 700 · 1.15</div><div class="pd-display">Turn your audience into <em>rewards</em></div></div>
+        <div class="type-row"><div class="meta"><b>.pd-title</b>22→25px · 700 · 1.25</div><div class="pd-title">Momentum</div></div>
+        <div class="type-row"><div class="meta"><b>.pd-subtitle</b>19px · 700</div><div class="pd-subtitle">Every epoch, newest first</div></div>
+        <div class="type-row"><div class="meta"><b>.pd-body</b>15px · 400 · 1.55 · muted</div><div class="pd-body">Open an epoch to see both of its boards. Boards are final once an epoch is finalized.</div></div>
+        <div class="type-row"><div class="meta"><b>.pd-caption</b>11px · 0.12em · upper · dim</div><div class="pd-caption">Total impressions</div></div>
+        <div class="type-row"><div class="meta"><b>.pd-stat</b>mono 24px · 700 · tabular</div><div class="pd-stat">$1,974.83</div></div>
+        <div class="type-row"><div class="meta"><b>.stats-figure__value</b>mono 20→28px · 700</div><div class="stats-figure__value" style="color:var(--brand-tint)">$3.63M</div></div>
+        <div class="type-row"><div class="meta"><b>.pd-code / .pd-kbd</b>inline</div><div>Code <span class="pd-code">PINSV5LR</span> &nbsp; <span class="pd-code pd-code--green">0.5 × fee</span> &nbsp; Press <span class="pd-kbd">Esc</span></div></div>
+      </div>
+    </section>
+
+    <!-- ============ SPACING ============ -->
+    <section class="doc-sec" id="spacing">
+      <header><span class="pd-pill">Foundations</span><h2 class="pd-title">Spacing &amp; radius</h2>
+        <p class="pd-body">A 4px base. Common gaps are 4, 6, 8, 10, 12, 16 and 22px. Cards pad 18–22px (20/18 on mobile); rows pad 9×12. Radius grows with the size of the thing.</p></header>
+      <div class="demo">
+        <div class="radius-demo">
+          <div style="border-radius:6px">6px<br>pill, rank</div>
+          <div style="border-radius:8px">8px<br>icon square</div>
+          <div style="border-radius:10px">10px<br>tab, nav item</div>
+          <div style="border-radius:12px">12px<br>button, input, row</div>
+          <div style="border-radius:14px">14px<br>seg, tabs well</div>
+          <div style="border-radius:16px">16px<br>stat figure</div>
+          <div style="border-radius:22px">22px<br>card</div>
+          <div style="border-radius:999px">999px<br>toast, chip</div>
+        </div>
+      </div>
+      <div class="spec-wrap"><table class="spec">
+        <tr><th>Layout</th><th>Value</th></tr>
+        <tr><td>Content width</td><td>~1200px dashboard, ~620px forms (apply flow), header padding 26px 36px</td></tr>
+        <tr><td>Grid backdrop</td><td>48 × 48px, 1px lines at 2.5% white</td></tr>
+        <tr><td>Breakpoints</td><td>640px (mobile card padding, stacked footer) · 768 / 1024px (Tailwind md / lg columns)</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ SURFACES ============ -->
+    <section class="doc-sec" id="surfaces">
+      <header><span class="pd-pill">Foundations</span><h2 class="pd-title">Surfaces &amp; glass</h2>
+        <p class="pd-body">Three depths. A <b style="color:var(--text)">card</b> is frosted glass with a violet under-glow. A <b style="color:var(--text)">well</b> is a darker inset for inputs, rows and tab tracks. A <b style="color:var(--text)">panel</b> is a well with a violet hairline.</p></header>
+      <div class="demo">
+        <div class="grid-3">
+          <div class="pd-card" style="min-height:130px"><div class="pd-bokeh" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="pd-caption">Card</div><p class="pd-body" style="margin:8px 0 0">rgba(20,21,26,.55) · blur 22px · 1px white 9% · radius 22</p></div>
+          <div style="padding:16px;border-radius:12px;background:var(--well);border:1px solid rgba(255,255,255,.1)"><div class="pd-caption">Well</div><p class="pd-body" style="margin:8px 0 0">rgba(14,14,18,.55) · 1px white 8–10% · radius 12–14</p></div>
+          <div class="pd-panel"><div class="pd-caption">Panel</div><p class="pd-body" style="margin:0">rgba(9,9,12,.5) · 1px violet 25% · radius 12</p></div>
+        </div>
+      </div>
+      <div class="spec-wrap"><table class="spec">
+        <tr><th>Shadow</th><th>Value</th></tr>
+        <tr><td>Card</td><td class="pd-mono" style="font-size:12px">inset 0 1px 0 rgba(255,255,255,.06), 0 30px 90px -30px rgba(77,66,252,.35), 0 24px 48px -24px rgba(0,0,0,.7)</td></tr>
+        <tr><td>Primary button</td><td class="pd-mono" style="font-size:12px">0 8px 24px -10px rgba(77,66,252,.8)</td></tr>
+        <tr><td>Focus ring</td><td class="pd-mono" style="font-size:12px">0 0 0 3px rgba(128,119,255,.28)</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ MOTION ============ -->
+    <section class="doc-sec" id="motion">
+      <header><span class="pd-pill">Foundations</span><h2 class="pd-title">Motion</h2>
+        <p class="pd-body">One easing curve, <span class="pd-code">cubic-bezier(.22,1,.36,1)</span>: fast out, soft landing. Hovers take 160ms. Entrances rise 8–14px and fade. Everything stops under <span class="pd-code">prefers-reduced-motion</span>. Click a tile to replay.</p></header>
+      <div class="motion-demo">
+        <div class="pd-panel" data-replay="pd-rise .6s var(--ease) both"><div class="ball"></div><div><b style="font-size:13px">pd-rise</b><div class="pd-caption" style="margin-top:2px">600ms · page enter</div></div></div>
+        <div class="pd-panel" data-replay="stats-rise .56s var(--ease) both"><div class="ball"></div><div><b style="font-size:13px">stats-rise</b><div class="pd-caption" style="margin-top:2px">560ms · staggered 55ms</div></div></div>
+        <div class="pd-panel" data-replay="pool-split-grow .7s var(--ease) both" data-origin="left"><div class="ball" style="width:100%;border-radius:999px;height:8px"></div><div><b style="font-size:13px">pool-split-grow</b><div class="pd-caption" style="margin-top:2px">700ms · bars scaleX</div></div></div>
+        <div class="pd-panel"><div class="pd-track" style="width:100%"><div class="pd-fill pd-fill--shimmer" style="width:70%"></div></div><div><b style="font-size:13px">pd-shimmer</b><div class="pd-caption" style="margin-top:2px">2.6s loop · progress</div></div></div>
+        <div class="pd-panel"><span class="live-dot"><span class="live-dot__ping"></span><span class="live-dot__core"></span></span><div><b style="font-size:13px">live ping</b><div class="pd-caption" style="margin-top:2px">1.6s loop · live epoch</div></div></div>
+        <div class="pd-panel"><div class="stats-spark"><span class="stats-spark__bar is-on" style="--h:40%"></span><span class="stats-spark__bar is-on" style="--h:70%"></span><span class="stats-spark__bar is-live" style="--h:100%"></span></div><div><b style="font-size:13px">stats-live</b><div class="pd-caption" style="margin-top:2px">1.6s blink · current bar</div></div></div>
+      </div>
+    </section>
+
+    <!-- ============ BUTTONS ============ -->
+    <section class="doc-sec" id="buttons">
+      <header><span class="pd-pill">Components</span><h2 class="pd-title">Buttons</h2>
+        <p class="pd-body">One filled violet button per view; everything else is ghost. Trailing arrow for links that leave the page.</p></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="row">
+          <button class="pd-btn">Apply as a creator</button>
+          <button class="pd-btn pd-btn--ghost">See the leaderboard</button>
+          <button class="pd-btn pd-btn--sm">Apply <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+          <button class="pd-btn pd-btn--sm pd-btn--ghost">Later</button>
+          <button class="pd-btn pd-btn--sm" disabled>Connect wallet</button>
+          <button class="pd-icon-btn" aria-label="Notifications"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 003.4 0"/></svg></button>
+          <a class="pd-link" href="#buttons">See the full board →</a>
+        </div>
+      </div>
+      <div class="spec-wrap"><table class="spec">
+        <tr><th>Class</th><th>Spec</th></tr>
+        <tr><td><span class="pd-code">.pd-btn</span></td><td>15px/700, 12×22 padding, radius 12, brand fill, glow shadow; hover → brand-hover; active → 1px down</td></tr>
+        <tr><td><span class="pd-code">.pd-btn--sm</span></td><td>14px, 9×16 padding</td></tr>
+        <tr><td><span class="pd-code">.pd-btn--ghost</span></td><td>Transparent, line-2 border, muted text; hover → white text + soft violet border</td></tr>
+        <tr><td><span class="pd-code">.pd-link</span></td><td>brand-tint text, white on hover, no underline</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ PILLS ============ -->
+    <section class="doc-sec" id="pills">
+      <header><span class="pd-pill">Components</span><h2 class="pd-title">Pills &amp; badges</h2>
+        <p class="pd-body">Pills are small uppercase status labels with a 6px radius (not fully round). Color always means state.</p></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="stack" style="gap:18px">
+          <div class="row"><span class="pd-pill">Epoch 4</span><span class="pd-pill">Back soon</span><span class="pd-pill pd-pill--success">Final</span><span class="pd-pill pd-pill--success"><span class="live-dot"><span class="live-dot__ping"></span><span class="live-dot__core"></span></span>Live</span><span class="pd-pill pd-pill--muted">Finalized</span><span class="pd-pill pd-pill--new">Test epoch</span><span class="pd-pill pd-pill--new">New</span><span class="pd-pill pd-pill--error">Rejected</span></div>
+          <div class="row"><span class="pd-pill amb-tag amb-tag--1">◆ Vanguard</span><span class="pd-pill amb-tag amb-tag--2">♛ Sovereign</span><span class="pd-pill amb-tag amb-tag--3">✦ Level 3</span></div>
+          <div class="row"><span class="pd-tier pd-tier--s">S</span><span class="pd-tier pd-tier--a">A</span><span class="pd-tier pd-tier--b">B</span><span class="pd-tier pd-tier--c">C</span><span class="pd-tier pd-tier--d">D</span><span class="pd-tier pd-tier--e">E</span><span class="pd-rank">1</span><span class="pd-rank">12</span><span class="pd-rank" style="border-color:var(--brand-soft);background:var(--brand);color:#fff">#4</span></div>
+          <div class="row"><span class="band-pill"><span class="band-dot band-dot--early"></span><span class="band-pill__label">Early</span>×1.1</span><span class="band-pill"><span class="band-dot band-dot--late"></span><span class="band-pill__label">Late</span>×0.95</span><span class="creator-chip"><span class="pd-avatar av" style="width:16px;height:16px;--c:#5fd1b3"></span>@nova</span><span class="stats-change stats-change--up">▲ 12.4%</span><span class="stats-change stats-change--down">▼ 3.1%</span><span class="rank-move rank-move--up">▲2</span><span class="rank-move rank-move--down">▼1</span><span class="rank-move rank-move--new">NEW</span></div>
+        </div>
+      </div>
+      <div class="spec-wrap"><table class="spec">
+        <tr><th>Class</th><th>Use</th></tr>
+        <tr><td><span class="pd-code">.pd-pill</span> (+ --success / --muted / --new / --error)</td><td>11px/700, 0.12em tracking, 3×7 padding, 14% fill + 28–35% border</td></tr>
+        <tr><td><span class="pd-code">.amb-tag--1/2/3</span></td><td>Ambassador level, shown next to a handle</td></tr>
+        <tr><td><span class="pd-code">.pd-tier--s…e</span></td><td>Momentum tier. S is green, A–D fade from brand to tint, E is neutral</td></tr>
+        <tr><td><span class="pd-code">.pd-rank</span></td><td>Mono rank box, 22px tall. Filled violet for "you"</td></tr>
+        <tr><td><span class="pd-code">.rank-move--up/down/new</span></td><td>Rank change since last refresh</td></tr>
+      </table></div>
+    </section>
+
+    <!-- ============ FORMS ============ -->
+    <section class="doc-sec" id="forms">
+      <header><span class="pd-pill">Components</span><h2 class="pd-title">Form controls</h2>
+        <p class="pd-body">Large inputs (17px) on a dark well. Focus turns the border soft violet and adds the 3px ring.</p></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="grid-2">
+          <div class="stack">
+            <label class="pd-caption" for="x1">X handle</label>
+            <input id="x1" class="pd-input" placeholder="@yourhandle">
+            <input class="pd-input pd-input--mono" value="0x4d42…fc00" aria-label="Wallet">
+            <div class="pd-error" style="margin-top:2px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01" stroke-linecap="round"/></svg>That post was created before the epoch opened.</div>
+          </div>
+          <div class="stack" data-choice>
+            <span class="pd-caption">Choice list</span>
+            <button class="pd-choice is-selected"><span class="pd-key">A</span>Original post</button>
+            <button class="pd-choice"><span class="pd-key">B</span>Quote post</button>
+            <button class="pd-choice"><span class="pd-key">C</span>Reply</button>
+          </div>
+        </div>
+        <div style="margin-top:18px;max-width:420px">
+          <div class="pd-seg" data-seg>
+            <button class="is-active"><span class="label">Momentum</span><span class="value">$150.00</span></button>
+            <button><span class="label">Volume</span><span class="value">$345.74</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NAV ============ -->
+    <section class="doc-sec" id="navigation">
+      <header><span class="pd-pill">Components</span><h2 class="pd-title">Navigation &amp; tabs</h2>
+        <p class="pd-body">The same "active" look everywhere: 18% brand fill with an inset 1px soft-violet ring. Nav items, tabs and segments all share it.</p></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="stack" style="gap:20px">
+          <div class="row" style="justify-content:space-between">
+            <div class="doc-brand" style="font-size:16px"><span class="mark"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M7 21V3h7a6 6 0 010 12h-3"/></svg></span>Pinsider <span class="section">/Campaign</span></div>
+            <nav class="pd-nav" data-tabs="a"><a href="#navigation">Overview</a><a href="#navigation" aria-current="page">Statistics<span class="nav-new">New</span></a><a href="#navigation">History</a><a href="#navigation">Rules</a><a href="#navigation">Apply</a></nav>
+            <div class="row" style="gap:8px"><span class="pd-pill">Epoch 4</span><span class="pd-caption" style="letter-spacing:.02em;text-transform:none;font-size:12px">Results under review</span></div>
+          </div>
+          <div class="row" style="justify-content:space-between">
+            <div class="pd-tabs" data-tabs><button class="is-active">All epochs</button><button>Epoch 1</button><button>Epoch 2</button><button>Epoch 3</button><button>Epoch 4</button></div>
+            <div class="pd-tabs pd-tabs--sm" data-tabs><button class="is-active">Volume</button><button>Engagement score</button><button>Rewards</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARDS ============ -->
+    <section class="doc-sec" id="cards">
+      <header><span class="pd-pill">Components</span><h2 class="pd-title">Cards &amp; notices</h2>
+        <p class="pd-body">Five card tones. <span class="pd-code">--focus</span> is the main board card; <span class="pd-code">--rule</span> and <span class="pd-code">--success</span> are green for accepted or final states. Add <span class="pd-code">.pd-bokeh</span> for drifting lights.</p></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="stack" style="gap:16px">
+          <div class="pd-card pd-card--focus pd-notice">
+            <span class="pd-icon-round"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></svg></span>
+            <div><div class="pd-notice__head"><span class="pd-pill">Back soon</span><span class="pd-subtitle" style="font-size:17px">We're analysing past results</span></div>
+            <p class="pd-body" style="margin:6px 0 0;font-size:14px">We're reviewing the results of the past epochs and will be back soon. Epoch 4 stays on show in the meantime.</p></div>
+          </div>
+          <div class="pd-notice--inline"><span class="pd-pill pd-pill--success">Final</span>Epoch 3 is finalized. These boards and rewards will not change.</div>
+          <div class="grid-3">
+            <div class="pd-card"><div class="pd-caption">Default</div><div class="pd-stat" style="margin-top:8px">207</div><div class="pd-body" style="font-size:13px">Posts counted</div></div>
+            <div class="pd-card pd-card--success"><div class="pd-bokeh" aria-hidden="true"><span></span><span></span><span></span></div><div class="pd-caption">--success</div><div class="pd-stat" style="margin-top:8px;color:var(--success-light)">Accepted</div><div class="pd-body" style="font-size:13px">Wallet linked</div></div>
+            <div class="pd-card pd-card--error"><div class="pd-caption">--error</div><div class="pd-stat" style="margin-top:8px;color:var(--error)">Paused</div><div class="pd-body" style="font-size:13px">Applications closed</div></div>
+          </div>
+          <div class="lb-band"><span class="lb-band__sheen"></span>
+            <div><div class="pd-caption" style="color:rgba(255,255,255,.7)">Epoch 4 · Momentum board</div><div class="pd-title" style="margin-top:4px">You're #4 this epoch</div></div>
+            <div class="row" style="gap:36px"><div><div class="pd-caption" style="color:rgba(255,255,255,.7)">Reward</div><div class="pd-stat">$18.00</div></div><div><div class="pd-caption" style="color:rgba(255,255,255,.7)">Tier</div><div class="pd-stat">A</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROWS ============ -->
+    <section class="doc-sec" id="rows">
+      <header><span class="pd-pill">Components</span><h2 class="pd-title">Rows &amp; leaderboards</h2>
+        <p class="pd-body">Tables are not &lt;table&gt;s: each line is a <span class="pd-code">.pd-row</span> (its own rounded well, 44px min) on a CSS grid, with a matching <span class="pd-code">.pd-thead</span>. Hover lights the border violet.</p></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="pd-thead vol-grid"><span>#</span><span>Creator</span><span class="num">Share</span><span class="num">NCV</span><span class="num">Reward</span></div>
+        <div class="stack" style="gap:6px">
+          <div class="pd-row vol-grid"><span class="pd-rank">1</span><span class="who"><span class="pd-avatar av" style="--c:#f5c46b"></span><span>@nova</span><span class="pd-pill amb-tag amb-tag--2">Sovereign</span></span><span class="num">19.33%</span><span class="num">$234K</span><span class="num" style="color:var(--brand-tint);font-weight:700">$57.82</span></div>
+          <div class="pd-row vol-grid"><span class="pd-rank">2</span><span class="who"><span class="pd-avatar av" style="--c:#5fd1b3"></span><span>@atlas</span></span><span class="num">18.22%</span><span class="num">$221K</span><span class="num" style="color:var(--brand-tint);font-weight:700">$54.50</span></div>
+          <div class="pd-row pd-row--you vol-grid"><span class="pd-rank">3</span><span class="who"><span class="pd-avatar av" style="--c:#f03277"></span><span>@you</span><span class="pd-pill amb-tag amb-tag--1">Vanguard</span></span><span class="num">16.67%</span><span class="num">$202K</span><span class="num" style="color:var(--brand-tint);font-weight:700">$49.86</span></div>
+          <div class="pd-divider-label">Under $50,000 NCV: not eligible for a reward</div>
+          <div class="pd-row pd-row--out vol-grid"><span class="pd-rank">9</span><span class="who"><span class="pd-avatar av"></span><span>@kestrel</span></span><span class="num">0.10%</span><span class="num">$1.19K</span><span class="num">–</span></div>
+        </div>
+        <h3 style="margin-top:24px">Momentum row (two lines, mobile-friendly)</h3>
+        <div class="pd-row" style="grid-template-columns:auto 1fr auto;max-width:420px">
+          <span class="pd-rank">5</span>
+          <span><span class="who"><span class="pd-avatar av" style="--c:#8077ff"></span><span>@lumen</span></span>
+            <span class="row" style="gap:8px;margin-top:4px;font-size:12px"><b class="pd-mono">2,808.83</b><span style="color:var(--dim)">2 posts</span><b class="pd-mono" style="color:var(--brand-tint)">$13.50</b><span class="pd-pill amb-tag amb-tag--2">Sovereign</span></span></span>
+          <span class="pd-tier pd-tier--b">B</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LISTS ============ -->
+    <section class="doc-sec" id="lists">
+      <header><span class="pd-pill">Components</span><h2 class="pd-title">Lists &amp; key–value</h2></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="grid-2">
+          <div class="pd-card pd-card--solid">
+            <div class="row" style="justify-content:space-between"><span class="pd-subtitle" style="font-size:16px">Volume pool shares</span><span class="pd-caption">No tiers</span></div>
+            <dl style="margin:10px 0 0">
+              <div class="pd-kv"><dt>Pool</dt><dd>$295.09</dd></div>
+              <div class="pd-kv"><dt>Score of every creator</dt><dd>1.21M</dd></div>
+              <div class="pd-kv"><dt>Minimum NCV</dt><dd>$50,000</dd></div>
+            </dl>
+          </div>
+          <div class="pd-card pd-card--solid">
+            <span class="pd-caption">How it works</span>
+            <ol class="pd-steps" style="margin-top:12px">
+              <li>Join PopDEX with the referral link.</li>
+              <li>Send your wallet on X.</li>
+              <li>Apply up to 2 posts each epoch.</li>
+              <li>Climb both boards.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="pd-card pd-card--solid" style="margin-top:16px;padding:0">
+          <div class="pd-statrow">
+            <div><div class="pd-caption">Earned</div><div class="pd-stat">$235.40</div><div class="pd-body" style="font-size:12px">Over 4 epochs</div></div>
+            <div><div class="pd-caption">Posts applied</div><div class="pd-stat">8</div><div class="pd-body" style="font-size:12px">Over 4 epochs</div></div>
+            <div><div class="pd-caption">Sorsa score</div><div class="pd-stat">567</div><div class="pd-body" style="font-size:12px">Account score</div></div>
+            <div><div class="pd-caption">Best rank</div><div class="pd-stat">#1</div><div class="pd-body" style="font-size:12px">Epoch 2</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATUS ============ -->
+    <section class="doc-sec" id="status">
+      <header><span class="pd-pill">Components</span><h2 class="pd-title">Progress &amp; status</h2></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="grid-2">
+          <div class="stack">
+            <div class="row" style="justify-content:space-between"><span class="pd-caption">Step 1 of 4</span><span class="pd-mono" style="font-size:12px;color:var(--muted)">25%</span></div>
+            <div class="pd-track"><div class="pd-fill" style="width:25%"></div></div>
+            <div class="row" style="justify-content:space-between;margin-top:8px"><span class="pd-caption">Sovereign progress</span><span class="pd-mono" style="font-size:12px;color:var(--success-light)">$538K / $500K</span></div>
+            <div class="pd-track"><div class="pd-fill pd-fill--green pd-fill--shimmer" style="width:100%"></div></div>
+          </div>
+          <div class="stack">
+            <div class="row"><span class="live-dot"><span class="live-dot__ping"></span><span class="live-dot__core"></span></span><b style="font-size:13px">Live</b><span class="pd-body" style="font-size:13px">Boards refresh every 6 hours</span></div>
+            <div class="row"><span class="live-dot live-dot--muted"><span class="live-dot__core"></span></span><b style="font-size:13px">Final</b><span class="pd-body" style="font-size:13px">These boards are finalized</span></div>
+            <div class="row"><span class="pd-caption" style="text-transform:none;letter-spacing:0;font-size:12px">Updated</span><b class="pd-mono" style="font-size:12px">Sun 15 Nov, 20:19 UTC</b><a class="pd-link" style="font-size:13px" href="#status">All epochs →</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OVERLAYS ============ -->
+    <section class="doc-sec" id="overlays">
+      <header><span class="pd-pill">Components</span><h2 class="pd-title">Toast &amp; modal</h2>
+        <p class="pd-body">Toasts are full-round glass pills that drop in under the header. Modals are a card (520px, 680px for announcements) over a blurred scrim, with a violet glow from the top.</p></header>
+      <div class="demo">
+        <div class="row">
+          <button class="pd-btn pd-btn--sm" id="openModal">Open modal</button>
+          <button class="pd-btn pd-btn--sm pd-btn--ghost" id="showToast">Show toast</button>
+          <div class="pd-toast">Referral code copied <button>Undo</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FIGURES ============ -->
+    <section class="doc-sec" id="figures">
+      <header><span class="pd-pill">Data display</span><h2 class="pd-title">Stat figures</h2>
+        <p class="pd-body">The top row of Statistics: label, big mono value, small note, and a per-epoch sparkline. The current epoch's bar is striped and blinks; the first figure's value is brand-tint.</p></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="grid-5" id="figs"></div>
+      </div>
+    </section>
+
+    <!-- ============ CHARTS ============ -->
+    <section class="doc-sec" id="charts">
+      <header><span class="pd-pill">Data display</span><h2 class="pd-title">Charts</h2>
+        <p class="pd-body">Charts are plain HTML bars driven by a <span class="pd-code">--h</span> custom property, so they animate with CSS. Axis lines use line-2; labels are 10px dim.</p></header>
+      <div class="grid-2">
+        <div class="pd-card pd-card--solid">
+          <div class="row" style="justify-content:space-between"><b>When posts are applied</b><span><b class="pd-mono">41%</b> <span class="pd-body" style="font-size:12px">early</span></span></div>
+          <div class="pd-body" style="font-size:12px;margin-bottom:14px">Counted posts by apply time, 6 hours a bar</div>
+          <div class="stats-steps" id="steps" style="--n:28"></div>
+          <div class="legend" style="margin-top:12px"><span><i style="background:var(--success)"></i>Early ×1.1 <b class="pd-mono">85</b></span><span><i style="background:var(--muted)"></i>Normal ×1 <b class="pd-mono">65</b></span><span><i style="background:var(--warning)"></i>Late ×0.95 <b class="pd-mono">45</b></span><span><i style="background:var(--error)"></i>Urgent ×0.9 <b class="pd-mono">12</b></span></div>
+        </div>
+        <div class="pd-card pd-card--solid">
+          <div class="row" style="justify-content:space-between"><b>Creators</b><span><b class="pd-mono">35</b> <span class="pd-body" style="font-size:12px">came back</span></span></div>
+          <div class="stats-cols" style="margin-top:28px">
+            <div class="stats-col"><div class="stats-col__plot"><div class="stats-col__stack" style="--h:70%"><span class="stats-col__total">31</span><span class="stats-col__back"></span></div></div><span class="stats-col__label">Epoch 1</span></div>
+            <div class="stats-col"><div class="stats-col__plot"><div class="stats-col__stack" style="--h:80%"><span class="stats-col__total">35</span><span class="stats-col__first" style="height:30%"></span><span class="stats-col__back"></span></div></div><span class="stats-col__label">Epoch 2</span></div>
+            <div class="stats-col"><div class="stats-col__plot"><div class="stats-col__stack" style="--h:62%"><span class="stats-col__total">27</span><span class="stats-col__first" style="height:8%"></span><span class="stats-col__back"></span></div></div><span class="stats-col__label">Epoch 3</span></div>
+            <div class="stats-col"><div class="stats-col__plot"><div class="stats-col__stack" style="--h:50%"><span class="stats-col__total">22</span><span class="stats-col__back" style="border-radius:3px 3px 0 0"></span></div></div><span class="stats-col__label">Epoch 4</span></div>
+          </div>
+          <div class="legend" style="margin-top:12px"><span><i class="stats-key--back" style="border-radius:2px"></i>Came back</span><span><i class="stats-key--first" style="border-radius:2px"></i>First time</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHARES ============ -->
+    <section class="doc-sec" id="shares">
+      <header><span class="pd-pill">Data display</span><h2 class="pd-title">Share map</h2>
+        <p class="pd-body">A treemap of each creator's share. Top three get metallic gradients (gold, silver, bronze blended into violet); the rest are violet at an opacity that follows their share; tiny shares fold into a striped "others" tile.</p></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="share-map">
+          <div class="share-tile share-tile--gold" style="grid-row:span 2"><span class="share-tile__place">#1</span><span class="pd-avatar av" style="width:34px;height:34px;--c:#f5c46b"></span><span class="share-tile__name">@nova</span><span class="share-tile__share">19.6%</span><span class="share-tile__value">$713K</span></div>
+          <div class="share-tile share-tile--silver"><span class="share-tile__place">#2</span><span class="share-tile__name">@atlas</span><span class="share-tile__share">16.8%</span><span class="share-tile__value">$609K</span></div>
+          <div class="share-tile share-tile--bronze"><span class="share-tile__place">#3</span><span class="share-tile__name">@lumen</span><span class="share-tile__share">15.9%</span><span class="share-tile__value">$578K</span></div>
+          <div class="share-tile" style="--tile-bg:rgba(77,66,252,.75)"><span class="share-tile__place">#4</span><span class="share-tile__name">@kestrel</span><span class="share-tile__share">14.8%</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px"><div class="share-tile" style="--tile-bg:rgba(77,66,252,.45)"><span class="share-tile__share" style="font-size:13px">4.3%</span></div><div class="share-tile share-tile--others"><span class="share-tile__value">+18</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ POOLS ============ -->
+    <section class="doc-sec" id="pools">
+      <header><span class="pd-pill">Data display</span><h2 class="pd-title">Pool split &amp; tiers</h2></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <div class="stack" style="gap:28px">
+          <section class="pool-split">
+            <div class="pool-split__head"><span class="pd-caption">Epoch 3 rewards</span><span><span class="pd-caption">Total</span> <b class="pd-mono">$445.09</b></span></div>
+            <div class="pool-split__bar"><span class="pool-split__part pool-split__part--momentum" style="flex:34"></span><span class="pool-split__part pool-split__part--volume" style="flex:66"></span></div>
+            <div class="pool-split__legend"><span><span class="pd-caption"><i class="band-dot" style="background:var(--brand)"></i> Momentum pool</span><br><b class="pd-mono">$150.00</b> <span class="pd-mono" style="font-size:11px;color:var(--dim)">34%</span></span><span style="text-align:right"><span class="pd-caption"><i class="band-dot" style="background:var(--brand-soft)"></i> Volume pool</span><br><b class="pd-mono">$295.09</b> <span class="pd-mono" style="font-size:11px;color:var(--dim)">66%</span></span></div>
+          </section>
+          <div class="stack">
+            <span class="pd-caption">Pool split between creators</span>
+            <div class="share-ribbon"><span class="share-ribbon__part--0" style="flex:19.3"></span><span class="share-ribbon__part--1" style="flex:18.2"></span><span class="share-ribbon__part--2" style="flex:16.7"></span><span class="share-ribbon__part--0" style="flex:15.3;opacity:.7"></span><span class="share-ribbon__part--1" style="flex:22.3;opacity:.6"></span><span class="share-ribbon__part--unpaid" style="flex:8.2"></span></div>
+            <div class="legend"><span><i style="background:var(--brand)"></i>@nova 19.33%</span><span><i style="background:var(--brand-soft)"></i>@atlas 18.22%</span><span><i style="background:var(--brand-tint)"></i>@lumen 16.67%</span><span><i style="background:repeating-linear-gradient(135deg,var(--line-2) 0 2px,transparent 2px 4px);border:1px solid var(--line-2)"></i>Not paid out 8.21%</span></div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Momentum tiers</b><span class="pd-caption">5:4:3:2:1 across S to D</span></div>
+            <div class="stack" style="gap:6px" id="tiers"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORMULA ============ -->
+    <section class="doc-sec" id="formula">
+      <header><span class="pd-pill">Data display</span><h2 class="pd-title">Formula &amp; records</h2>
+        <p class="pd-body">Rules are shown as typeset formulas (KaTeX on the live site) in a dark well. Terms are brand-tint with a dotted underline and open a tooltip on hover.</p></header>
+      <div class="grid-2">
+        <div class="stack">
+          <div class="pd-tex">Volume coeff. = 1 + <span class="tex-term" data-tip="Network-contributed volume: what you and the traders you referred traded this epoch.">NCV<span class="tex-sub">epoch</span></span> / 100,000</div>
+          <div class="pd-tex">CVS = <span class="tex-term" data-tip="Network-contributed volume for the epoch.">NCV<span class="tex-sub">epoch</span></span> × √max(1, <span class="tex-term" data-tip="Quality of your traders.">QT<span class="tex-sub">epoch</span></span>)</div>
+        </div>
+        <div class="pd-card pd-card--solid" style="padding:16px">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Records</b><span class="pd-caption" style="text-transform:none;letter-spacing:0">In one epoch</span></div>
+          <div class="stack" style="gap:6px">
+            <a class="stats-record" href="#formula"><span class="pd-avatar av" style="width:26px;height:26px;--c:#5fd1b3"></span><span><span class="stats-record__label">Post points</span><br><span class="stats-record__name">@lumen</span></span><span><span class="stats-record__epoch">Epoch 1</span><br><span class="stats-record__value">1,743.92</span></span></a>
+            <a class="stats-record" href="#formula"><span class="pd-avatar av" style="width:26px;height:26px;--c:#f5c46b"></span><span><span class="stats-record__label">Momentum score</span><br><span class="stats-record__name">@nova</span></span><span><span class="stats-record__epoch">Epoch 4</span><br><span class="stats-record__value">8,808.77</span></span></a>
+            <a class="stats-record" href="#formula"><span class="pd-avatar av" style="width:26px;height:26px;--c:#f03277"></span><span><span class="stats-record__label">Reward</span><br><span class="stats-record__name">@atlas</span></span><span><span class="stats-record__epoch">Epoch 1</span><br><span class="stats-record__value">$103.95</span></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PATTERNS ============ -->
+    <section class="doc-sec" id="p-statistics">
+      <header><span class="pd-pill">Page pattern</span><h2 class="pd-title">Statistics</h2>
+        <p class="pd-body">A one-screen dashboard (100dvh, no page scroll on desktop). Grid areas: a header row with title + "New" pill and an epoch scope tab bar; a 5-up figure row; then a big Shares treemap on the left and Timing, Creators and Records panels on the right. Panels enter with <span class="pd-code">stats-rise</span> staggered by index.</p></header>
+      <div class="demo" style="padding:18px">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="row" style="gap:10px"><b>Statistics</b><span class="pd-pill pd-pill--new">New</span><span class="pd-body hide-sm" style="font-size:12px">The campaign in figures.</span></div><div class="pd-tabs pd-tabs--sm" data-tabs><button class="is-active">All epochs</button><button>Epoch 1</button><button>Epoch 2</button></div></div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px">
+          <div class="stats-figure" style="padding:8px"><span class="stats-figure__label">Volume</span><span class="pd-mono" style="font-weight:700;color:var(--brand-tint)">$3.63M</span></div>
+          <div class="stats-figure" style="padding:8px"><span class="stats-figure__label">Impr.</span><span class="pd-mono" style="font-weight:700">330K</span></div>
+          <div class="stats-figure" style="padding:8px"><span class="stats-figure__label">Paid</span><span class="pd-mono" style="font-weight:700">$1.97K</span></div>
+          <div class="stats-figure" style="padding:8px"><span class="stats-figure__label">Creators</span><span class="pd-mono" style="font-weight:700">44</span></div>
+          <div class="stats-figure" style="padding:8px"><span class="stats-figure__label">Posts</span><span class="pd-mono" style="font-weight:700">207</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:8px;height:220px">
+          <div class="pd-card pd-card--solid" style="padding:10px;display:grid;grid-template-rows:auto 1fr;gap:8px;border-radius:16px"><span class="pd-caption">Shares</span><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px"><div class="share-tile share-tile--gold" style="grid-row:span 2"></div><div class="share-tile share-tile--silver"></div><div class="share-tile" style="--tile-bg:rgba(77,66,252,.8)"></div><div class="share-tile share-tile--bronze"></div><div class="share-tile share-tile--others"></div></div></div>
+          <div style="display:grid;grid-template-rows:1fr 1fr;gap:8px">
+            <div class="pd-card pd-card--solid" style="padding:10px;border-radius:16px"><span class="pd-caption">Timing</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="pd-card pd-card--solid" style="padding:10px;border-radius:16px"><span class="pd-caption">Creators</span></div><div class="pd-card pd-card--solid" style="padding:10px;border-radius:16px"><span class="pd-caption">Records</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="p-history">
+      <header><span class="pd-pill">Page pattern</span><h2 class="pd-title">History</h2>
+        <p class="pd-body">An overline pill, a subtitle and a short paragraph, then one row per epoch, newest first. Each row links to its epoch page. Ranked counts read "momentum / volume". The test epoch adds a warning pill above its status.</p></header>
+      <div class="demo">
+        <button class="pd-btn pd-btn--sm pd-btn--ghost demo__copy" data-copy-demo>Copy HTML</button>
+        <span class="pd-pill">History</span>
+        <div class="pd-subtitle" style="margin:10px 0 6px">Every epoch, newest first</div>
+        <p class="pd-body" style="font-size:14px;margin-bottom:18px">Open an epoch to see both of its boards.</p>
+        <div class="pd-thead hist-grid"><span>Epoch</span><span>Window</span><span class="num hide-sm">Momentum pool</span><span class="num">Volume pool</span><span class="num hide-sm">Ranked</span><span class="num">Status</span></div>
+        <div class="stack" style="gap:6px" id="hist"></div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="p-epoch">
+      <header><span class="pd-pill">Page pattern</span><h2 class="pd-title">Epoch detail</h2>
+        <p class="pd-body">Header (pill, title, window in UTC, status on the right) → green "final" strip → pool split → two <span class="pd-code">--focus</span> board cards side by side: Momentum (tiered rewards) and Volume (proportional). Each board: title with a help icon, counts, pool with status pill, the formula, then rows.</p></header>
+      <div class="demo">
+        <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:16px">
+          <div><span class="pd-pill">History</span><div class="pd-subtitle" style="margin:10px 0 4px">Epoch 3</div><div class="pd-body" style="font-size:13px">Mon 9 Nov, 00:00 UTC to its final snapshot at Sun 15 Nov, 18:00 UTC</div></div>
+          <div class="row" style="gap:10px;font-size:12px"><span class="live-dot live-dot--muted"><span class="live-dot__core" style="background:var(--success)"></span></span><b>Final</b><span style="color:var(--dim)">Updated</span><b class="pd-mono">Sun 15 Nov, 20:19</b><a class="pd-link" href="#p-epoch">All epochs →</a></div>
+        </div>
+        <div class="pd-notice--inline" style="margin-bottom:18px"><span class="pd-pill pd-pill--success">Final</span>Epoch 3 is finalized. These boards and rewards will not change.</div>
+        <div class="grid-2">
+          <div class="pd-card pd-card--focus"><div class="pd-bokeh" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="row" style="gap:6px"><h4 class="pd-title" style="margin:0">Momentum</h4><span style="color:var(--dim)">ⓘ</span></div><div class="pd-caption" style="margin-top:2px">23 ranked</div></div><div style="text-align:right;font-size:12px"><b class="pd-mono">47</b> <span class="pd-caption">posts applied</span><br><b class="pd-mono">66.8K</b> <span class="pd-caption">impressions</span></div></div>
+            <div class="row" style="gap:8px;margin:12px 0"><span class="pd-caption">Pool</span><span class="pd-stat" style="font-size:20px;color:var(--brand-tint)">$150.00</span><span class="pd-pill pd-pill--success">Final</span></div>
+            <div class="pd-tex" style="font-size:15px;padding:10px">Volume coeff. = 1 + <span class="tex-term">NCV</span> / 100,000</div>
+            <div class="stack" style="gap:6px;margin-top:12px">
+              <div class="pd-row" style="grid-template-columns:auto 1fr auto"><span class="pd-rank">1</span><span class="who"><span class="pd-avatar av" style="--c:#f5c46b"></span><span>@nova</span></span><span class="pd-tier pd-tier--s">S</span></div>
+              <div class="pd-row" style="grid-template-columns:auto 1fr auto"><span class="pd-rank">2</span><span class="who"><span class="pd-avatar av" style="--c:#5fd1b3"></span><span>@atlas</span></span><span class="pd-tier pd-tier--s">S</span></div>
+            </div>
+          </div>
+          <div class="pd-card pd-card--focus"><div class="pd-bokeh" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="row" style="gap:6px"><h4 class="pd-title" style="margin:0">Volume</h4><span style="color:var(--dim)">ⓘ</span></div><div class="pd-caption" style="margin-top:2px">12 traders · 8 ranked</div></div><div style="text-align:right;font-size:12px"><b class="pd-mono">$1.21M</b> <span class="pd-caption">volume traded</span></div></div>
+            <div class="row" style="gap:8px;margin:12px 0"><span class="pd-caption">Pool</span><span class="pd-stat" style="font-size:20px;color:var(--brand-tint)">$295.09</span><span class="pd-pill pd-pill--success">Final</span></div>
+            <div class="pd-tex" style="font-size:15px;padding:10px">CVS = <span class="tex-term">NCV</span> × √max(1, <span class="tex-term">QT</span>)</div>
+            <div class="stack" style="gap:6px;margin-top:12px">
+              <div class="pd-row" style="grid-template-columns:auto 1fr auto auto"><span class="pd-rank">1</span><span class="who"><span class="pd-avatar av" style="--c:#f5c46b"></span><span>@nova</span></span><span class="num">19.33%</span><span class="num" style="color:var(--brand-tint)">$57.82</span></div>
+              <div class="pd-row" style="grid-template-columns:auto 1fr auto auto"><span class="pd-rank">2</span><span class="who"><span class="pd-avatar av" style="--c:#5fd1b3"></span><span>@atlas</span></span><span class="num">18.22%</span><span class="num" style="color:var(--brand-tint)">$54.50</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="p-creator">
+      <header><span class="pd-pill">Page pattern</span><h2 class="pd-title">Creator profile</h2>
+        <p class="pd-body">One large card: identity (avatar, name, status pill, ambassador tag, join date) with a referral-code panel on the right; two "reach" tiles (volume, momentum) with a rank badge and per-epoch breakdown; a stat row; then per-epoch rows that expand.</p></header>
+      <div class="demo">
+        <div class="pd-card">
+          <div class="row" style="justify-content:space-between;align-items:flex-start;gap:20px">
+            <div class="row" style="gap:14px"><span class="pd-avatar av" style="width:52px;height:52px;--c:#f5c46b"></span><div><div class="row" style="gap:8px"><b class="pd-subtitle">Nova</b><span class="pd-pill pd-pill--success">Active</span><span class="pd-pill amb-tag amb-tag--2">Sovereign</span></div><div class="pd-body" style="font-size:13px;margin-top:2px">@nova ↗ · Joined Wed 28 Oct</div></div></div>
+            <div class="pd-panel" style="min-width:220px"><span class="pd-caption">Pinsider code</span><div class="row" style="gap:8px"><span class="pd-code" style="font-size:14px">PINSV5LR</span><button class="pd-btn pd-btn--sm pd-btn--ghost" style="padding:4px 10px;font-size:12px" data-copy-text="PINSV5LR">Copy</button></div></div>
+          </div>
+          <div class="grid-2" style="margin-top:18px;gap:12px">
+            <div style="padding:16px 18px;border-radius:16px;border:1px solid rgba(128,119,255,.2);background:radial-gradient(130% 110% at 0 0,rgba(77,66,252,.2),transparent 58%),rgba(14,14,18,.5)"><div class="row" style="justify-content:space-between"><span class="pd-caption">Total volume</span><span class="pd-pill">#4</span></div><div class="pd-stat" style="font-size:28px;margin-top:6px;color:var(--brand-tint)">$538,592.49</div><div class="pd-body" style="font-size:12px">Network volume over 4 epochs</div></div>
+            <div style="padding:16px 18px;border-radius:16px;border:1px solid rgba(128,119,255,.2);background:radial-gradient(130% 110% at 0 0,rgba(77,66,252,.2),transparent 58%),rgba(14,14,18,.5)"><div class="row" style="justify-content:space-between"><span class="pd-caption">Engagement score</span><span class="pd-pill pd-pill--new">#1</span></div><div class="pd-stat" style="font-size:28px;margin-top:6px">22,104.55</div><div class="pd-body" style="font-size:12px">Momentum score over 4 epochs</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOKENS ============ -->
+    <section class="doc-sec" id="tokens">
+      <header><span class="pd-pill">Use it</span><h2 class="pd-title">Tokens &amp; install</h2>
+        <p class="pd-body">Load the two fonts and <span class="pd-code">pinsider-kit.css</span>, then put <span class="pd-code">&lt;div class="pd-backdrop"&gt;</span> first in the body. Every component on this page uses only that file plus a little layout.</p></header>
+      <div class="code"><button class="pd-btn pd-btn--sm pd-btn--ghost" data-copy-code>Copy</button><pre id="installCode"></pre></div>
+      <div class="code"><button class="pd-btn pd-btn--sm pd-btn--ghost" data-copy-code>Copy</button><pre id="tokenCode"></pre></div>
+      <div class="footer"><span class="pd-caption">Pinsider UI Kit · reference rebuilt from pinsider.org</span><a class="pd-link" href="/assets/pinsider-kit.css" download style="font-size:13px">Download pinsider-kit.css →</a></div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="pd-modal" id="modal" hidden>
+  <div class="pd-card pd-modal__panel pd-modal__panel--hero" role="dialog" aria-modal="true" aria-labelledby="mTitle" style="text-align:center;padding:30px 26px 24px">
+    <button class="pd-icon-btn" id="closeModal" aria-label="Close" style="position:absolute;top:14px;right:14px;z-index:2">✕</button>
+    <div style="display:grid;justify-items:center;gap:14px">
+      <span style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,#645aff,#4d42fc);box-shadow:0 0 0 6px rgba(77,66,252,.18),0 10px 30px -8px rgba(77,66,252,.9)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09zM12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/></svg></span>
+      <span class="pd-pill" style="border-radius:999px;padding:4px 10px"><span class="live-dot"><span class="live-dot__core"></span></span>Updates coming this week</span>
+      <h3 id="mTitle" class="pd-title" style="margin:0">A new chapter</h3>
+      <p class="pd-body" style="margin:0">Modals use a card panel, a glowing icon tile, a status pill, a title and short body, then one primary and one ghost action.</p>
+      <div class="row" style="justify-content:center;margin-top:6px"><button class="pd-btn pd-btn--sm">Apply ↗</button><button class="pd-btn pd-btn--sm pd-btn--ghost" data-close>Later</button></div>
+    </div>
+  </div>
+</div>
+<div class="pd-toast-host" id="toastHost"></div>
+
+<script src="/assets/docs.js"></script>
+</body>
+</html>
