@@ -107,7 +107,9 @@ const config = {
     // Public files: cacheable, no noindex.
     { src: `/${PUBLIC_PATHS}`, headers: { ...common, 'Cache-Control': 'public, max-age=3600' }, continue: true },
     // Unlocked content: noindex, never cached by shared caches.
-    { src: `/(?!${PUBLIC_PATHS}$).*`, headers: PRIVATE, continue: true },
+    // Vercel also runs header routes against the rewritten lock page path, so skip
+    // /__gate/ here or the lock page would pick up noindex.
+    { src: `/(?!(?:${PUBLIC_PATHS}|__gate/.*)$).*`, headers: PRIVATE, continue: true },
     { handle: 'filesystem' },
   ],
 };

@@ -61,6 +61,7 @@ const publicRoute = config.routes.find((r) => r.src === '/(?:favicon\\.ico|og\\.
 assert.ok(publicRoute && !('X-Robots-Tag' in publicRoute.headers), 'public files have no noindex');
 const privateRoute = config.routes.find((r) => r.continue && r.headers['X-Robots-Tag']);
 assert.ok(privateRoute && matches(privateRoute, '/index.html') && !matches(privateRoute, '/og.png'), 'content is noindex, public files are not');
+assert.ok(!matches(privateRoute, '/__gate/index.html'), 'the rewritten lock page never gets noindex');
 const robots = await readFile(join(out, 'static', 'robots.txt'), 'utf8');
 assert.match(robots, /User-agent: TelegramBot\nAllow: \//);
 assert.match(robots, /User-agent: \*\nDisallow: \//);
