@@ -63,7 +63,6 @@ const gate = (await readFile(join(root, 'gate', 'index.html'), 'utf8'))
 await writeFile(join(out, 'static', '__gate', 'index.html'), gate);
 
 const common = {
-  'X-Robots-Tag': 'noindex, nofollow',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
@@ -71,8 +70,11 @@ const common = {
 
 const AGENT_PATHS = '(?:llms\\.txt|llms-full\\.txt|assets/pinsider-kit\\.css)';
 const AGENT_FILES = `/${AGENT_PATHS}`;
-// Served without a token: the lock page's icon and the social preview image.
-const PUBLIC_PATHS = '(?:favicon\\.ico|og\\.png)';
+// Served without a token: the lock page's icon, the social preview image and robots.txt.
+// None of these carry `noindex`: Telegram's preview bot skips (and remembers) noindex pages.
+const PUBLIC_PATHS = '(?:favicon\\.ico|og\\.png|robots\\.txt)';
+// The real content is never visible to crawlers anyway, but mark it noindex too.
+const PRIVATE = { ...common, 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'private, no-store' };
 const cookieCred = { type: 'cookie', key: COOKIE, value: token };
 const headerCred = { type: 'header', key: 'authorization', value: `Bearer ${token}` };
 const queryCred = { type: 'query', key: 'key', value: token };
@@ -94,7 +96,7 @@ const config = {
       dest: '/__gate/index.html',
       headers: { ...common, 'Cache-Control': 'no-store', 'X-Gate': 'locked' },
     },
-    // Everything else (except the favicon): cookie or Bearer header only.
+    // Everything else (except the public files): cookie or Bearer header only.
     {
       src: `/(?!(?:${AGENT_PATHS}|${PUBLIC_PATHS})$).*`,
       missing: [cookieCred, headerCred],
@@ -102,8 +104,10 @@ const config = {
       headers: { ...common, 'Cache-Control': 'no-store', 'X-Gate': 'locked' },
     },
 
-    // Unlocked: serve files, never cached by shared caches.
-    { src: '/(.*)', headers: { ...common, 'Cache-Control': 'private, no-store' }, continue: true },
+    // Public files: cacheable, no noindex.
+    { src: `/${PUBLIC_PATHS}`, headers: { ...common, 'Cache-Control': 'public, max-age=3600' }, continue: true },
+    // Unlocked content: noindex, never cached by shared caches.
+    { src: `/(?!${PUBLIC_PATHS}$).*`, headers: PRIVATE, continue: true },
     { handle: 'filesystem' },
   ],
 };

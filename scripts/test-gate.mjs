@@ -53,8 +53,20 @@ for (const p of ['/', '/index.html', '/assets/docs.js', '/__gate/index.html', '/
 for (const p of ['/llms.txt', '/llms-full.txt', '/assets/pinsider-kit.css']) {
   assert.ok(matches(agentGate, p) && !matches(siteGate, p), `agent gate covers ${p}`);
 }
-// Only the favicon and the social image are public
-for (const p of ['/favicon.ico', '/og.png']) {
+// 3c. Nothing a link-preview bot sees says noindex (Telegram skips noindex pages)
+for (const g of gates) assert.ok(!('X-Robots-Tag' in g.headers), 'lock page has no X-Robots-Tag');
+const gateHtml = await readFile(join(out, 'static', '__gate', 'index.html'), 'utf8');
+assert.ok(!/<meta name="robots"/i.test(gateHtml), 'lock page has no generic robots meta');
+const publicRoute = config.routes.find((r) => r.src === '/(?:favicon\\.ico|og\\.png|robots\\.txt)');
+assert.ok(publicRoute && !('X-Robots-Tag' in publicRoute.headers), 'public files have no noindex');
+const privateRoute = config.routes.find((r) => r.continue && r.headers['X-Robots-Tag']);
+assert.ok(privateRoute && matches(privateRoute, '/index.html') && !matches(privateRoute, '/og.png'), 'content is noindex, public files are not');
+const robots = await readFile(join(out, 'static', 'robots.txt'), 'utf8');
+assert.match(robots, /User-agent: TelegramBot\nAllow: \//);
+assert.match(robots, /User-agent: \*\nDisallow: \//);
+
+// Only the favicon, the social image and robots.txt are public
+for (const p of ['/favicon.ico', '/og.png', '/robots.txt']) {
   assert.ok(!matches(agentGate, p) && !matches(siteGate, p), `${p} is public`);
 }
 for (const p of ['/favicon.ico.html', '/favicon.icox', '/x/favicon.ico', '/og.png.html', '/x/og.png', '/og.pngx']) {
