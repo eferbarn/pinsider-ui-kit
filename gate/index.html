@@ -36,6 +36,8 @@ button:disabled{opacity:.55;cursor:default}
 .agents ol{margin:0;padding-left:18px;line-height:1.6}
 .agents code,.agents pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--brand-tint);word-break:break-all}
 .agents pre{white-space:pre-wrap;margin:10px 0 0;padding:10px;border-radius:10px;background:rgba(9,9,12,.55);border:1px solid rgba(255,255,255,.07);font-size:11px}
+.agents .salt{font-size:0;color:transparent;user-select:all}
+.agents .mask::before{content:"••••••••";letter-spacing:.1em}
 noscript{display:block;margin-top:12px;color:var(--warning);font-size:13.5px}
 </style>
 </head>
@@ -54,11 +56,11 @@ noscript{display:block;margin-top:12px;color:var(--warning);font-size:13.5px}
     <summary>For AI agents</summary>
     <p>This site has a plain-text version for agents. If you were given the password, derive the access token and send it with every request. No form or JavaScript is needed.</p>
     <ol>
-      <li>token = hex( PBKDF2-HMAC-SHA256( password, salt = hex-decode("<code>__SALT__</code>"), iterations = <code>__ITERATIONS__</code>, length = 32 bytes ) )</li>
+      <li>token = hex( PBKDF2-HMAC-SHA256( password, salt = hex-decode("<code><span class="mask" aria-hidden="true"></span><span class="salt">__SALT__</span></code>"), iterations = <code>__ITERATIONS__</code>, length = 32 bytes ) )</li>
       <li>Send <code>Authorization: Bearer &lt;token&gt;</code>, or add <code>?key=&lt;token&gt;</code> to the text files if your fetch tool cannot set headers.</li>
       <li>Start at <code>/llms.txt</code>, then read <code>/llms-full.txt</code>.</li>
     </ol>
-    <pre>PASSWORD='…' python3 -c "import hashlib,os;print(hashlib.pbkdf2_hmac('sha256',os.environ['PASSWORD'].encode(),bytes.fromhex('__SALT__'),__ITERATIONS__).hex())"</pre>
+    <pre>PASSWORD='…' python3 -c "import hashlib,os;print(hashlib.pbkdf2_hmac('sha256',os.environ['PASSWORD'].encode(),bytes.fromhex('<span class="mask" aria-hidden="true"></span><span class="salt">__SALT__</span>'),__ITERATIONS__).hex())"</pre>
     <p>The salt can change when the site is redeployed, so derive the token again if requests start returning 401.</p>
   </details>
 </form>
