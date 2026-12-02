@@ -21,6 +21,19 @@ There is no middleware, Edge Function or Serverless Function in this project. Th
 - Wrong password → lockout of 30 s, then 2 min, 10 min, 1 h, and 24 h for every further miss. It is kept in `localStorage`, so reloading does not reset it.
 - **Lock** clears the cookie. Unlocked pages are sent with `Cache-Control: private, no-store`.
 
+### Access for AI agents
+
+An agent that has the password can read and use the kit with no browser and no JavaScript:
+
+- `/llms.txt` is the index and `/llms-full.txt` is the full reference (tokens, every component with HTML, data display, page patterns, usage rules) as plain text. `/assets/pinsider-kit.css` is the stylesheet.
+- The agent derives the same token the lock page does: `PBKDF2-HMAC-SHA256(password, salt, iterations, 32 bytes)` in hex. The salt and iteration count are printed on the lock page under "For AI agents", along with a one-line Python command.
+- It then sends `Authorization: Bearer <token>`, which works on every path. Fetch tools that cannot set headers can use `?key=<token>`, but only on those three text files. `?key=` never unlocks the visual site.
+- There is still no function: these are extra conditions on the same routing rule.
+
+Telling an agent: *"The Pinsider UI Kit is at https://YOUR-SITE.vercel.app and the password is in the `PINSIDER_KIT_PASSWORD` env var. Open the site, follow the 'For AI agents' steps on the lock page, then read /llms-full.txt."*
+
+A URL with `?key=` can end up in logs and browser history. Prefer the header when the agent supports it.
+
 ### What this does and does not stop
 
 - Bots that are not logged in only ever get the small lock page from the CDN. No code runs for them and no content leaks.

@@ -1,0 +1,368 @@
+# Pinsider UI Kit: full reference
+
+The design system behind pinsider.org, written for AI agents that build or review UI with it. Dark only. One stylesheet: `/assets/pinsider-kit.css`. Class prefix: `pd-`.
+
+## 1. Setup
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pinsider-kit.css">
+
+<body>
+  <div class="pd-backdrop" aria-hidden="true"></div>   <!-- grid + violet glow, fixed, z-index 0 -->
+  <main style="position:relative; z-index:1"> … </main>
+</body>
+```
+
+## 2. Rules (follow these)
+
+1. Dark background `#0b0b0d` everywhere. There is no light theme.
+2. One accent: violet. It marks what is active, selected, primary or "yours". Never use violet for decoration on neutral content.
+3. Green, pink and amber carry state only: green = success/final/live/tier S, pink = error/down/urgent, amber = new/late/test.
+4. Every number (amounts, ranks, percents, counts, dates in tables, codes) uses JetBrains Mono with `font-variant-numeric: tabular-nums` (`.pd-mono` or `.pd-stat`).
+5. Labels are small uppercase captions (`.pd-caption`, 10–11px, 0.1–0.12em tracking, dim gray). They sit above a big value and never compete with it.
+6. Only one filled `.pd-btn` per view. All other actions are `.pd-btn--ghost` or `.pd-link`.
+7. Pills have a 6px radius (not fully round). Toasts and chips are fully round.
+8. Tables are not `<table>`: each line is a `.pd-row` (a rounded well) on a CSS grid, with a matching `.pd-thead`.
+9. Depth comes from glow and blur, not heavy borders. Borders are 1px white at 7–10% or violet at 25–45%.
+10. All motion uses `--ease: cubic-bezier(.22,1,.36,1)`; hovers are 160ms. Respect `prefers-reduced-motion`.
+
+## 3. Tokens
+
+### Color
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg` | #0b0b0d | Page background |
+| `--panel` | #141518 | Card base |
+| `--panel-2` | #1b1c20 | Raised fill, avatar fill, kbd |
+| `--line` | #26272c | Dividers, hairlines between stats |
+| `--line-2` | #34363c | Control borders, rank box, axis lines |
+| `--text` | #f4f4f6 | Primary text |
+| `--muted` | #a0a3a7 | Body text, inactive nav and tabs |
+| `--dim` | #6c6f75 | Captions, labels, table heads |
+| `--brand` | #4d42fc | Primary button, active fill, tier A |
+| `--brand-hover` | #645aff | Hover of brand, tier B |
+| `--brand-soft` | #8077ff | Accent text, focus border, tier C |
+| `--brand-tint` | #bdb9ff | Pill text, links, highlighted values, tier D |
+| `--brand-deep` | #201c5c | Deep violet fills |
+| `--success` | #17a781 | Final, live, accepted, tier S |
+| `--success-light` | #5fd1b3 | Upward change, green code |
+| `--error` | #f03277 | Errors, downward change, urgent |
+| `--warning` | #f5c46b | New, late, test epoch |
+
+Translucent recipes used everywhere:
+- Brand tint fill: `rgba(128,119,255,.14)` with border `rgba(128,119,255,.28)`.
+- Active state (nav, tabs, segments): background `rgba(77,66,252,.18)` + `box-shadow: inset 0 0 0 1px rgba(128,119,255,.45)`; text white.
+- Success fill: `rgba(23,167,129,.12)` + border `rgba(23,167,129,.35)`. Error: `rgba(240,50,119,.12)` + `rgba(240,50,119,.35)`. Warning: `rgba(245,196,107,.08)` + `rgba(245,196,107,.5)`.
+
+Accent sets:
+- Ambassador levels: L1 Vanguard `#a6e6f5`, L2 Sovereign `#f8c463`, L3 `#d9a3ff` (12–13% fills, 36–42% borders). Classes `.amb-tag--1/2/3`.
+- Podium (share tiles): gold `rgba(245,196,107,.62)`, silver `rgba(222,226,242,.5)`, bronze `rgba(205,127,80,.6)`, each blended into `rgba(128,119,255,.36)` at 135°.
+- Stacked chart pair: "came back" `#5047f5`, "first time" `#9580f0`.
+- Timing bands: early = success, normal = muted, late = warning, urgent = error.
+
+### Typography
+
+Fonts: `--font-sans: "Manrope"`, `--font-mono: "JetBrains Mono"`.
+
+| Class | Size / weight / line-height | Notes |
+|---|---|---|
+| `.pd-display` | clamp(28px,4vw,44px) / 700 / 1.15 | -0.015em; `<em>` inside turns brand-soft, not italic |
+| `.pd-title` | clamp(22px,2.4vw,25px) / 700 / 1.25 | Board and section titles |
+| `.pd-subtitle` | 19px / 700 | Page titles (e.g. "Epoch 3") |
+| `.pd-body` | 15px / 400 / 1.55 | Muted color |
+| `.pd-caption` | 11px, uppercase, 0.12em | Dim color |
+| `.pd-stat` | mono 24px / 700, tabular | Big numbers |
+| `.stats-figure__value` | mono clamp(20px,2vw,28px) / 700 | Dashboard figures |
+| `.pd-code` | mono .9em, brand-tint on violet tint, radius 6 | `.pd-code--green` variant |
+| `.pd-kbd` | 12px, line-2 border, radius 5 | Keys |
+
+### Spacing and radius
+
+Base 4px. Common gaps: 4, 6, 8, 10, 12, 16, 22. Cards pad 18–22px (20/18 on mobile). Rows pad 9px 12px, min-height 44px.
+
+Radius: 6 pill/rank/code · 8 icon square · 10 nav item/tab · 12 button/input/row/panel · 14 segmented control and tab track · 16 stat figure · 18 hero band · 22 card · 999 toast/chip/avatar.
+
+Layout: dashboard content ~1200px wide, forms ~620px. Grid backdrop 48×48px lines at 2.5% white. Breakpoint 640px for mobile card padding; 768/1024px for columns.
+
+### Surfaces and shadow
+
+- Card (`.pd-card`): `rgba(20,21,26,.55)`, `backdrop-filter: blur(22px) saturate(140%)`, 1px `rgba(255,255,255,.09)`, radius 22.
+  Shadow: `inset 0 1px 0 rgba(255,255,255,.06), 0 30px 90px -30px rgba(77,66,252,.35), 0 24px 48px -24px rgba(0,0,0,.7)`.
+- Solid card for dense dashboards: `.pd-card--solid` (`rgba(20,21,26,.86)`).
+- Well (inputs, rows, tab tracks): `rgba(14,14,18,.45–.55)`, 1px white 7–10%.
+- Panel (`.pd-panel`): `rgba(9,9,12,.5)`, 1px `rgba(128,119,255,.25)`, radius 12.
+- Primary button glow: `0 8px 24px -10px rgba(77,66,252,.8)`.
+- Focus ring: `--ring: 0 0 0 3px rgba(128,119,255,.28)`.
+
+### Motion
+
+| Name | Spec | Use |
+|---|---|---|
+| `pd-rise` | 600ms, translateY(14px)→0 + fade | Page and modal enter |
+| `stats-rise` | 560ms, 8px, staggered 55ms by index | Dashboard panels |
+| `pool-split-grow` | 700ms scaleX 0→1 | Bars |
+| `pd-shimmer` | 2.6s loop | Progress fill highlight |
+| `pd-ping` | 1.6s loop | Live dot |
+| `stats-live` | 1.6s opacity blink | Current-epoch bar |
+| `lb-sheen` | 7s light sweep | Hero band |
+| `pd-bokeh` | 9–16s drifting blurred lights | Inside cards |
+
+## 4. Components
+
+### Buttons
+
+```html
+<button class="pd-btn">Apply as a creator</button>
+<button class="pd-btn pd-btn--ghost">See the leaderboard</button>
+<button class="pd-btn pd-btn--sm">Apply ↗</button>
+<button class="pd-icon-btn" aria-label="Notifications">…svg…</button>
+<a class="pd-link" href="…">See the full board →</a>
+```
+`.pd-btn`: 15px/700, padding 12×22, radius 12, brand fill; hover brand-hover; active moves down 1px; disabled opacity .6. `--sm`: 14px, 9×16. `--ghost`: transparent, line-2 border, muted text; hover white text + brand-soft border.
+
+### Pills and badges
+
+```html
+<span class="pd-pill">Epoch 4</span>
+<span class="pd-pill pd-pill--success">Final</span>
+<span class="pd-pill pd-pill--muted">Finalized</span>
+<span class="pd-pill pd-pill--new">Test epoch</span>
+<span class="pd-pill pd-pill--error">Rejected</span>
+<span class="pd-pill amb-tag amb-tag--2">Sovereign</span>
+<span class="pd-tier pd-tier--s">S</span>          <!-- s a b c d e -->
+<span class="pd-rank">12</span>
+<span class="band-pill"><span class="band-dot band-dot--early"></span><span class="band-pill__label">Early</span>×1.1</span>
+<span class="creator-chip"><span class="pd-avatar"></span>@handle</span>
+<span class="stats-change stats-change--up">▲ 12.4%</span>
+<span class="rank-move rank-move--up">▲2</span>    <!-- --down, --new -->
+<span class="nav-new">New</span>                 <!-- tiny amber badge inside a nav item -->
+```
+Pill: 11px/700 uppercase, 0.12em, padding 3×7, radius 6. Tier colors: S green; A→D brand → tint; E neutral. `.pd-rank` is a 22px-tall mono box; it turns filled brand inside `.pd-row--you`.
+
+### Form controls
+
+```html
+<input class="pd-input" placeholder="@yourhandle">
+<input class="pd-input pd-input--mono" value="0x4d42…fc00">
+<div class="pd-error">That post was created before the epoch opened.</div>
+
+<button class="pd-choice is-selected"><span class="pd-key">A</span>Original post</button>
+
+<div class="pd-seg">
+  <button class="is-active"><span class="label">Momentum</span><span class="value">$150.00</span></button>
+  <button><span class="label">Volume</span><span class="value">$345.74</span></button>
+</div>
+```
+Input: 17px/500, padding 14×16, radius 12, dark well; focus = brand-soft border + ring.
+
+### Navigation and tabs
+
+```html
+<nav class="pd-nav">
+  <a href="/">Overview</a>
+  <a href="/statistics" aria-current="page">Statistics<span class="nav-new">New</span></a>
+  <a href="/epochs">History</a>
+</nav>
+
+<div class="pd-tabs">                    <!-- add pd-tabs--sm for chart tabs -->
+  <button class="is-active">All epochs</button><button>Epoch 1</button>
+</div>
+```
+Header layout: brand mark + "Pinsider /Campaign" (section name in brand-soft) on the left, `.pd-nav` centered, current-epoch pill + status text on the right.
+
+### Cards and notices
+
+```html
+<div class="pd-card">…</div>
+<div class="pd-card pd-card--focus">…</div>      <!-- main board card: violet border + top tint -->
+<div class="pd-card pd-card--success">…</div>    <!-- also --error, --rule (green), --solid -->
+
+<div class="pd-card">
+  <div class="pd-bokeh" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  …content…
+</div>
+
+<!-- Banner notice -->
+<div class="pd-card pd-card--focus pd-notice">
+  <span class="pd-icon-round">…svg…</span>
+  <div>
+    <div class="pd-notice__head"><span class="pd-pill">Back soon</span><span class="pd-subtitle">We're analysing past results</span></div>
+    <p class="pd-body">…</p>
+  </div>
+</div>
+
+<!-- Inline final strip -->
+<div class="pd-notice--inline"><span class="pd-pill pd-pill--success">Final</span>Epoch 3 is finalized. These boards and rewards will not change.</div>
+
+<!-- Hero band (your standing) -->
+<div class="lb-band"><span class="lb-band__sheen"></span> … </div>
+```
+
+### Rows and leaderboards
+
+```html
+<div class="pd-thead" style="grid-template-columns:28px 1fr 64px 64px">
+  <span>#</span><span>Creator</span><span>Share</span><span>Reward</span>
+</div>
+<div class="pd-row" style="grid-template-columns:28px 1fr 64px 64px">
+  <span class="pd-rank">1</span>
+  <span><span class="pd-avatar"></span> @handle <span class="pd-pill amb-tag amb-tag--2">Sovereign</span></span>
+  <span class="pd-mono">19.33%</span>
+  <span class="pd-mono" style="color:var(--brand-tint)">$57.82</span>
+</div>
+<div class="pd-row pd-row--you">…</div>     <!-- the viewer's own row -->
+<div class="pd-divider-label">Under $50,000 NCV: not eligible for a reward</div>
+<div class="pd-row pd-row--out">…</div>     <!-- below the cut, 66% opacity -->
+```
+Rows: 6px gap between them, hover border `rgba(128,119,255,.45)`. Rewards are brand-tint. Ineligible values show "–". On mobile, a momentum row becomes two lines: handle on top, then score · posts · reward · tags, tier badge on the right.
+
+### Lists and key–value
+
+```html
+<dl>
+  <div class="pd-kv"><dt>Pool</dt><dd>$295.09</dd></div>
+</dl>
+<ol class="pd-steps"><li>Join PopDEX with the referral link.</li><li>…</li></ol>
+<div class="pd-statrow"><div><div class="pd-caption">Earned</div><div class="pd-stat">$235.40</div></div>…</div>
+<span class="pd-icon-sq">01</span>   <!-- --neutral variant -->
+```
+
+### Progress and status
+
+```html
+<div class="pd-track"><div class="pd-fill" style="width:25%"></div></div>
+<div class="pd-track"><div class="pd-fill pd-fill--green pd-fill--shimmer" style="width:100%"></div></div>
+<span class="live-dot"><span class="live-dot__ping"></span><span class="live-dot__core"></span></span>
+<span class="live-dot live-dot--muted"><span class="live-dot__core"></span></span>
+```
+Status line pattern: live dot · "Final"/"Live" bold · dim "Updated" · mono date in UTC · `.pd-link` "All epochs →".
+
+### Toast and modal
+
+```html
+<div class="pd-toast-host"><div class="pd-toast">Referral code copied <button>Undo</button></div></div>
+
+<div class="pd-modal">
+  <div class="pd-card pd-modal__panel pd-modal__panel--hero" role="dialog" aria-modal="true">
+    glowing icon tile · status pill (round) · .pd-title · .pd-body · one .pd-btn + one .pd-btn--ghost
+  </div>
+</div>
+```
+Modal width 520px (680px for announcements), scrim `rgba(5,5,8,.66)` with 6px blur, close on Esc and scrim click.
+
+## 5. Data display
+
+Charts are plain HTML elements sized by a `--h` custom property, so they animate with CSS. Axis lines use `--line-2`; axis labels are 10px dim.
+
+### Stat figure (Statistics top row)
+
+```html
+<div class="stats-figure">
+  <span class="stats-figure__label">Volume traded</span>
+  <span class="stats-figure__value stats-figure__value--brand">$3.63M</span>
+  <span class="stats-spark">
+    <span class="stats-spark__bar is-on" style="--h:30%"></span>
+    <span class="stats-spark__bar is-on" style="--h:70%"></span>
+    <span class="stats-spark__bar is-on is-live" style="--h:100%"></span>
+  </span>
+  <span class="stats-figure__sub">Over 4 epochs</span>
+</div>
+```
+Five in a row. Only the first value is brand-tint. The current epoch's bar is striped and blinking (`is-live`).
+
+### Timing step chart ("When posts are applied")
+
+```html
+<div class="stats-steps" style="--n:28">
+  <span class="stats-step stats-step--early" style="--h:60%"></span> … --normal, --late, --urgent
+</div>
+```
+One bar per 6 hours, 3px gap, colored by band. Legend: dot + band name + multiplier + mono count.
+
+### Stacked columns ("Creators: came back / first time")
+
+```html
+<div class="stats-cols">
+  <div class="stats-col"><div class="stats-col__plot">
+    <div class="stats-col__stack" style="--h:80%"><span class="stats-col__total">35</span>
+      <span class="stats-col__first" style="height:30%"></span><span class="stats-col__back"></span>
+    </div></div><span class="stats-col__label">Epoch 2</span></div>
+</div>
+```
+
+### Share map (treemap)
+
+```html
+<div class="share-tile share-tile--gold">          <!-- --silver, --bronze for #2, #3 -->
+  <span class="share-tile__place">#1</span><span class="pd-avatar"></span>
+  <span class="share-tile__name">@handle</span><span class="share-tile__share">19.6%</span><span class="share-tile__value">$713K</span>
+</div>
+<div class="share-tile" style="--tile-bg:rgba(77,66,252,.75)">…</div>   <!-- others: opacity follows share -->
+<div class="share-tile share-tile--others">+18</div>                    <!-- striped tail -->
+```
+Tiles have a 3px gap and radius 7. Tabs above it switch metric: Volume / Engagement score / Rewards.
+
+### Pool split and share ribbon
+
+```html
+<section class="pool-split">
+  <div class="pool-split__head"><span class="pd-caption">Epoch 3 rewards</span><span><span class="pd-caption">Total</span> <b class="pd-mono">$445.09</b></span></div>
+  <div class="pool-split__bar">
+    <span class="pool-split__part pool-split__part--momentum" style="flex:34"></span>
+    <span class="pool-split__part pool-split__part--volume" style="flex:66"></span>
+  </div>
+</section>
+
+<div class="share-ribbon">
+  <span class="share-ribbon__part--0" style="flex:19.3"></span><span class="share-ribbon__part--1" style="flex:18.2"></span>
+  <span class="share-ribbon__part--2" style="flex:16.7"></span><span class="share-ribbon__part--unpaid" style="flex:8.2"></span>
+</div>
+<div class="legend"><span><i style="background:var(--brand)"></i>@handle 19.33%</span>…</div>
+```
+
+### Tiers
+
+Momentum tiers S, A, B, C, D share the pool 5:4:3:2:1; tier E is paid on a line falling to $0. Show each tier as a row: tier badge · rank range (mono, muted) · one `.tier-seat tier-seat--x` square per member · reward (mono, bold).
+
+### Formula and records
+
+```html
+<div class="pd-tex">CVS = <span class="tex-term">NCV<span class="tex-sub">epoch</span></span> × √max(1, <span class="tex-term">QT<span class="tex-sub">epoch</span></span>)</div>
+
+<a class="stats-record" href="…">
+  <span class="pd-avatar"></span>
+  <span><span class="stats-record__label">Momentum score</span><br><span class="stats-record__name">@handle</span></span>
+  <span><span class="stats-record__epoch">Epoch 4</span><br><span class="stats-record__value">8,808.77</span></span>
+</a>
+```
+The live site typesets formulas with KaTeX. Terms are brand-tint with a dotted underline and show a `.pd-tip` tooltip on hover or focus.
+
+## 6. Page patterns
+
+### Statistics (`/statistics`)
+One screen tall (100dvh, no page scroll on desktop). Header row: "Statistics" + `.pd-pill--new` + one-line lead; epoch scope `.pd-tabs` on the right (All epochs, Epoch 1…n). Then a five-up `.stats-figure` row. Below, grid areas: Shares treemap (left, tall, with metric tabs) | When posts are applied (top right) | Creators stacked columns + Records list (bottom right, side by side). Panels are `.pd-card--solid` with radius 16 and enter with `stats-rise` staggered by index.
+
+### History (`/epochs`)
+Optional banner notice on top. Then `.pd-pill` "History", `.pd-subtitle` "Every epoch, newest first", a short `.pd-body`. A `.pd-thead` + one linked `.pd-row` per epoch with columns: Epoch (#n, mono bold) · Window ("16 Nov to 22 Nov", mono muted) · Momentum pool · Volume pool · Ranked ("19 / 6" = momentum / volume) · Status (`.pd-pill--muted` "Finalized"; the test epoch adds a `.pd-pill--new` "Test epoch" above).
+
+### Epoch detail (`/epochs/:n`)
+1. Header: "History" pill, `.pd-subtitle` "Epoch 3", window line in UTC ("Mon 9 Nov, 00:00 UTC to its final snapshot at Sun 15 Nov, 18:00 UTC"). On the right: status dot + "Final" + dim note + "Updated <mono date>" + "All epochs →".
+2. `.pd-notice--inline` final strip.
+3. `.pool-split` with momentum and volume amounts and percentages.
+4. Two `.pd-card--focus` boards side by side (stacked on mobile), each with bokeh:
+   - Momentum: `.pd-title` + help icon, "23 ranked" caption, posts applied + impressions on the right, "Pool $150.00 [Final]", the volume-coefficient formula, then two-line rows with tier badges. Below it, a "Momentum tiers" card.
+   - Volume: title + "12 traders · 8 ranked", volume traded on the right, pool + pill, the CVS formula, pool split ribbon + legend, then a table (#, creator, share, NCV, reward) with a divider label for the ineligibility cut. Below it, a "Volume pool shares" card with `.pd-kv` lines and an explanation paragraph.
+
+### Creator profile (`/creators/:handle`)
+One large card: avatar (52px) + display name + `.pd-pill--success` "Active" + ambassador tag, then "@handle ↗ · Joined <date>". On the right, a `.pd-panel` with the referral code (`.pd-code`) and a Copy ghost button. Two reach tiles (violet radial glow, radius 16): Total volume and Engagement score, each with a rank pill and a per-epoch breakdown line. Then a `.pd-statrow` (Earned, Posts applied, Sorsa score). Below, an achievement card for the ambassador level and per-epoch rows that expand to show both boards.
+
+### Overview (`/`)
+Banner notice, then a hero: status pill, `.pd-display` headline with the last words in `<em>`, a body paragraph, primary + ghost buttons; a "this epoch" card on the right with pools, figures and the top three. Then campaign figures, a five-step "One epoch, start to payout" explainer with a fee-split donut, two "why join" cards, top-of-both-boards previews, a numbered how-it-works list, rules, and the partner block.
+
+## 7. Content voice
+
+Short, plain sentences. Sentence case for headings. Amounts always with a currency sign and two decimals in tables ($22.50), compact in figures ($3.63M, 330K) with the exact value available nearby. Dates as "Sun 22 Nov, 19:57 UTC". Handles always with "@".

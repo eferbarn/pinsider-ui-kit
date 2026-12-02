@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const out = join(dirname(fileURLToPath(import.meta.url)), '..', '.vercel', 'output');
 const port = Number(process.argv[2] || process.env.PORT || 4321);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8' };
 const { routes } = JSON.parse(await readFile(join(out, 'config.json'), 'utf8'));
 
 const cookies = (h = '') => Object.fromEntries(h.split(';').map((p) => p.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, v.join('=')]));
@@ -35,7 +35,13 @@ http.createServer(async (req, res) => {
     }
     if (!new RegExp(`^${r.src}$`).test(url.pathname)) continue;
     if (r.methods && !r.methods.includes(req.method)) continue;
-    if (r.missing && r.missing.every((m) => jar[m.key] === m.value)) continue;
+    // A route with `missing` applies only if none of those conditions is present.
+    const present = (m) =>
+      m.type === 'cookie' ? jar[m.key] === m.value
+      : m.type === 'header' ? req.headers[m.key.toLowerCase()] === m.value
+      : m.type === 'query' ? url.searchParams.get(m.key) === m.value
+      : false;
+    if (r.missing && r.missing.some(present)) continue;
     Object.assign(headers, r.headers || {});
     if (r.status) status = r.status;
     if (r.dest) dest = r.dest;

@@ -4,6 +4,8 @@
 // - The routing layer only lets a request through when it carries the cookie
 //   `pk_gate=<token>`, where token = PBKDF2-SHA256(SITE_PASSWORD, salt, ITERATIONS).
 //   The token is computed here at build time and lives only in the routing config.
+//   Agents send the same token as `Authorization: Bearer <token>` (any path) or
+//   `?key=<token>` (agent text files only).
 // - Every other request is answered with the small static lock page (401).
 //
 // Usage: SITE_PASSWORD=... node scripts/build.mjs
@@ -50,16 +52,34 @@ const common = {
   'X-Content-Type-Options': 'nosniff',
 };
 
+const AGENT_PATHS = '(?:llms\\.txt|llms-full\\.txt|assets/pinsider-kit\\.css)';
+const AGENT_FILES = `/${AGENT_PATHS}`;
+const cookieCred = { type: 'cookie', key: COOKIE, value: token };
+const headerCred = { type: 'header', key: 'authorization', value: `Bearer ${token}` };
+const queryCred = { type: 'query', key: 'key', value: token };
+
 const config = {
   version: 3,
   routes: [
     // Only GET and HEAD are ever answered. Anything else is refused by the router itself.
     { src: '/(.*)', methods: ['POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'], status: 405, headers: { ...common, Allow: 'GET, HEAD' }, dest: '/__gate/index.html' },
 
-    // No valid cookie → the static lock page, whatever path was asked for.
+    // The gate. A route applies only when *every* `missing` condition is absent,
+    // so listing several credentials means "any one of them unlocks".
+    //
+    // Agent text files: cookie, `Authorization: Bearer <token>` or `?key=<token>`
+    // (the query form is for fetch tools that cannot send headers).
     {
-      src: '/(.*)',
-      missing: [{ type: 'cookie', key: COOKIE, value: token }],
+      src: AGENT_FILES,
+      missing: [cookieCred, headerCred, queryCred],
+      dest: '/__gate/index.html',
+      status: 401,
+      headers: { ...common, 'Cache-Control': 'no-store' },
+    },
+    // Everything else: cookie or Bearer header only.
+    {
+      src: `/(?!${AGENT_PATHS}$).*`,
+      missing: [cookieCred, headerCred],
       dest: '/__gate/index.html',
       status: 401,
       headers: { ...common, 'Cache-Control': 'no-store' },

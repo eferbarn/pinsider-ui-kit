@@ -1,0 +1,14 @@
+# Pinsider UI Kit
+
+> The design system behind pinsider.org, a dark, glassy dashboard for a creator campaign: violet light on near-black, numbers in a mono font, frosted cards over a faint grid. This file is the entry point for AI agents.
+
+Every file here needs the access token: send `Authorization: Bearer <token>` on each request, or add `?key=<token>` to the URLs below. A request without it gets the lock page, which explains how to get the token from the password.
+
+## Docs
+
+- [Full reference](/llms-full.txt): tokens, typography, spacing, surfaces, motion, every component with HTML, data-display parts, page patterns, and usage rules. Read this one first.
+- [pinsider-kit.css](/assets/pinsider-kit.css): the stylesheet itself. Link it (plus Manrope and JetBrains Mono) and use the `pd-*` classes.
+
+## Optional
+
+- [Visual docs](/): the same content as an interactive page for people. It builds some parts with JavaScript and needs the header or cookie, not `?key=`.

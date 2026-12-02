@@ -22,12 +22,30 @@ const config = JSON.parse(await readFile(join(out, 'config.json'), 'utf8'));
 const iterations = Number((await readFile(join(out, 'static', '__gate', 'index.html'), 'utf8')).match(/ITER = (\d+)/)[1]);
 const token = pbkdf2Sync(PASSWORD, Buffer.from(SALT, 'hex'), iterations, 32, 'sha256').toString('hex');
 
-// 3. Gate route requires exactly that token, answers 401 and is not cached
-const gate = config.routes.find((r) => r.missing);
-assert.deepEqual(gate.missing, [{ type: 'cookie', key: 'pk_gate', value: token }]);
-assert.equal(gate.status, 401);
-assert.equal(gate.headers['Cache-Control'], 'no-store');
-assert.ok(config.routes.indexOf(gate) < config.routes.findIndex((r) => r.handle === 'filesystem'), 'gate runs before files');
+// 3. Gate routes accept only that token, answer 401 and are not cached
+const cookie = { type: 'cookie', key: 'pk_gate', value: token };
+const header = { type: 'header', key: 'authorization', value: `Bearer ${token}` };
+const query = { type: 'query', key: 'key', value: token };
+const gates = config.routes.filter((r) => r.missing);
+assert.equal(gates.length, 2);
+const [agentGate, siteGate] = gates;
+assert.deepEqual(agentGate.missing, [cookie, header, query]);
+assert.deepEqual(siteGate.missing, [cookie, header], '?key= must not unlock the whole site');
+const fsIndex = config.routes.findIndex((r) => r.handle === 'filesystem');
+for (const g of gates) {
+  assert.equal(g.status, 401);
+  assert.equal(g.headers['Cache-Control'], 'no-store');
+  assert.ok(config.routes.indexOf(g) < fsIndex, 'gate runs before files');
+}
+
+// 3b. Every path is covered by exactly one of the two gates
+const matches = (r, p) => new RegExp(`^${r.src}$`).test(p);
+for (const p of ['/', '/index.html', '/assets/docs.js', '/__gate/index.html', '/llms.txt.bak', '/x/llms.txt']) {
+  assert.ok(!matches(agentGate, p) && matches(siteGate, p), `site gate covers ${p}`);
+}
+for (const p of ['/llms.txt', '/llms-full.txt', '/assets/pinsider-kit.css']) {
+  assert.ok(matches(agentGate, p) && !matches(siteGate, p), `agent gate covers ${p}`);
+}
 
 // 4. No functions, no middleware in the output
 const entries = await readdir(out);
