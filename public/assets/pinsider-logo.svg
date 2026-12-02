@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1932 1932" role="img" aria-label="Pinsider">
+  <!-- Pinsider app icon, redrawn from the official 1932 px icon. "P" on a 4x5 grid, cell ≈ 237.75 px. -->
+  <defs>
+    <radialGradient id="violet" cx="230" cy="760" r="1150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1c1150"/>
+      <stop offset=".55" stop-color="#160f3a" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#0b0b0d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ember" cx="1350" cy="380" r="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#25102b"/>
+      <stop offset="1" stop-color="#25102b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dusk" cx="1820" cy="1300" r="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d1838"/>
+      <stop offset="1" stop-color="#1d1838" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="1200" x2="0" y2="1932" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b0b0d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b0b0d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1932" height="1932" fill="#100d1a"/>
+  <rect width="1932" height="1932" fill="url(#violet)"/>
+  <rect width="1932" height="1932" fill="url(#ember)"/>
+  <rect width="1932" height="1932" fill="url(#dusk)"/>
+  <rect width="1932" height="1932" fill="url(#floor)"/>
+  <g fill="#fff">
+    <rect x="728" y="371" width="475.5" height="237.75"/>   <!-- top bar -->
+    <rect x="490.25" y="608.75" width="237.75" height="951"/> <!-- stem -->
+    <rect x="1203.5" y="608.75" width="237.75" height="475.5"/> <!-- bowl right -->
+    <rect x="728" y="1084.25" width="475.5" height="237.75"/> <!-- bowl bottom -->
+  </g>
+</svg>
