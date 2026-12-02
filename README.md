@@ -15,7 +15,7 @@ vercel.json                  runs the build; no framework, no install
 
 There is no middleware, Edge Function or Serverless Function in this project. The output is static files plus a routing config (Vercel Build Output API v3).
 
-- At build time, `scripts/build.mjs` computes `token = PBKDF2-SHA256(SITE_PASSWORD, salt, 1,500,000 iterations)` and writes one routing rule: **any request without the cookie `pk_gate=<token>` gets the static lock page with status 401**, whatever path it asks for. The password and token never appear in a public file.
+- At build time, `scripts/build.mjs` computes `token = PBKDF2-SHA256(SITE_PASSWORD, salt, 1,500,000 iterations)` and writes one routing rule: **any request without the cookie `pk_gate=<token>` gets the static lock page**, whatever path it asks for. The lock page is sent with status 200 and the header `X-Gate: locked` (link-preview bots skip 401 pages), so tools should check that header, not the status. The password and token never appear in a public file.
 - Only `GET` and `HEAD` are answered. `POST`, `PUT`, `DELETE` and others get a 405 from the router.
 - The lock page derives the token in the browser (about 1 second of work per try), sets the cookie, and checks it with one `HEAD` request for a static file. That request only returns 200 if the cookie is right.
 - Wrong password → lockout of 30 s, then 2 min, 10 min, 1 h, and 24 h for every further miss. It is kept in `localStorage`, so reloading does not reset it.
@@ -34,6 +34,10 @@ Telling an agent: *"The Pinsider UI Kit is at https://YOUR-SITE.vercel.app and t
 
 A URL with `?key=` can end up in logs and browser history. Prefer the header when the agent supports it.
 
+### Social preview
+
+Link previews (Telegram, X, Slack, WhatsApp…) are fetched by bots without the password, so the Open Graph and Twitter tags are on the lock page and `/og.png` is served without a token, like `/favicon.ico`. Nothing else becomes public. The image source is [design/og.html](design/og.html), built from the kit itself. Re-render it with `npm run og` (needs Google Chrome).
+
 ### What this does and does not stop
 
 - Bots that are not logged in only ever get the small lock page from the CDN. No code runs for them and no content leaks.
@@ -46,6 +50,7 @@ A URL with `?key=` can end up in logs and browser history. Prefer the header whe
 2. In **Settings → Environment Variables** add:
    - `SITE_PASSWORD`: required, 16+ characters (`openssl rand -base64 24`).
    - `SITE_SALT`: optional, 32 hex characters (`openssl rand -hex 16`). If set, logins survive redeploys. If not, every deploy logs everyone out.
+   - `SITE_URL`: optional, e.g. `https://kit.example.com`. Used for the social preview image. Without it, Vercel's production domain is used.
 3. Deploy. To change the password, update the variable and redeploy.
 
 ## Run locally

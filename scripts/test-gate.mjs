@@ -17,12 +17,18 @@ assert.throws(() => run({ SITE_PASSWORD: '' }));
 assert.throws(() => run({ SITE_PASSWORD: 'short' }));
 
 // 2. Real build
-run({ SITE_PASSWORD: PASSWORD, SITE_SALT: SALT });
+assert.throws(() => run({ SITE_PASSWORD: PASSWORD, SITE_URL: 'javascript:alert(1)' }));
+run({ SITE_PASSWORD: PASSWORD, SITE_SALT: SALT, SITE_URL: 'https://kit.example.com/' });
+for (const f of ['index.html', '__gate/index.html']) {
+  const html = await readFile(join(out, 'static', f), 'utf8');
+  assert.ok(html.includes('content="https://kit.example.com/og.png"'), `absolute og:image in ${f}`);
+  assert.ok(!html.includes('__SITE_URL__'), `placeholder replaced in ${f}`);
+}
 const config = JSON.parse(await readFile(join(out, 'config.json'), 'utf8'));
 const iterations = Number((await readFile(join(out, 'static', '__gate', 'index.html'), 'utf8')).match(/ITER = (\d+)/)[1]);
 const token = pbkdf2Sync(PASSWORD, Buffer.from(SALT, 'hex'), iterations, 32, 'sha256').toString('hex');
 
-// 3. Gate routes accept only that token, answer 401 and are not cached
+// 3. Gate routes accept only that token, mark the response as locked and are not cached
 const cookie = { type: 'cookie', key: 'pk_gate', value: token };
 const header = { type: 'header', key: 'authorization', value: `Bearer ${token}` };
 const query = { type: 'query', key: 'key', value: token };
@@ -33,7 +39,8 @@ assert.deepEqual(agentGate.missing, [cookie, header, query]);
 assert.deepEqual(siteGate.missing, [cookie, header], '?key= must not unlock the whole site');
 const fsIndex = config.routes.findIndex((r) => r.handle === 'filesystem');
 for (const g of gates) {
-  assert.equal(g.status, 401);
+  assert.equal(g.status, undefined, 'lock page is a 200 so link previews work');
+  assert.equal(g.headers['X-Gate'], 'locked');
   assert.equal(g.headers['Cache-Control'], 'no-store');
   assert.ok(config.routes.indexOf(g) < fsIndex, 'gate runs before files');
 }
@@ -46,9 +53,11 @@ for (const p of ['/', '/index.html', '/assets/docs.js', '/__gate/index.html', '/
 for (const p of ['/llms.txt', '/llms-full.txt', '/assets/pinsider-kit.css']) {
   assert.ok(matches(agentGate, p) && !matches(siteGate, p), `agent gate covers ${p}`);
 }
-// Only the favicon is public
-assert.ok(!matches(agentGate, '/favicon.ico') && !matches(siteGate, '/favicon.ico'), 'favicon is public');
-for (const p of ['/favicon.ico.html', '/favicon.icox', '/x/favicon.ico']) {
+// Only the favicon and the social image are public
+for (const p of ['/favicon.ico', '/og.png']) {
+  assert.ok(!matches(agentGate, p) && !matches(siteGate, p), `${p} is public`);
+}
+for (const p of ['/favicon.ico.html', '/favicon.icox', '/x/favicon.ico', '/og.png.html', '/x/og.png', '/og.pngx']) {
   assert.ok(matches(siteGate, p), `site gate covers ${p}`);
 }
 

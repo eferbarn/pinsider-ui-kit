@@ -6,6 +6,22 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Pinsider UI Kit · Locked</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="description" content="Tokens, components, charts and page patterns of the Pinsider interface, each rebuilt as working HTML. Private reference.">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pinsider UI Kit">
+<meta property="og:title" content="Pinsider UI Kit">
+<meta property="og:description" content="The Pinsider design system in one place: tokens, components, charts and page patterns.">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pinsider UI Kit: the design system in one place, with sample color ramp, stat card, pills and a leaderboard row.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pinsider UI Kit">
+<meta name="twitter:description" content="The Pinsider design system in one place: tokens, components, charts and page patterns.">
+<meta name="twitter:image" content="__SITE_URL__/og.png">
 <style>
 :root{--bg:#0b0b0d;--text:#f4f4f6;--muted:#a0a3a7;--dim:#6c6f75;--brand:#4d42fc;--brand-hover:#645aff;--brand-soft:#8077ff;--brand-tint:#bdb9ff;--error:#f03277;--warning:#f5c46b;--ring:0 0 0 3px rgba(128,119,255,.28)}
 *{box-sizing:border-box}
@@ -61,7 +77,7 @@ noscript{display:block;margin-top:12px;color:var(--warning);font-size:13.5px}
       <li>Start at <code>/llms.txt</code>, then read <code>/llms-full.txt</code>.</li>
     </ol>
     <pre>PASSWORD='…' python3 -c "import hashlib,os;print(hashlib.pbkdf2_hmac('sha256',os.environ['PASSWORD'].encode(),bytes.fromhex('<span class="mask" aria-hidden="true"></span><span class="salt">__SALT__</span>'),__ITERATIONS__).hex())"</pre>
-    <p>The salt can change when the site is redeployed, so derive the token again if requests start returning 401.</p>
+    <p>The salt can change when the site is redeployed, so derive the token again if you get this page back (response header <code>X-Gate: locked</code>).</p>
   </details>
 </form>
 <script>
@@ -112,7 +128,8 @@ noscript{display:block;margin-top:12px;color:var(--warning);font-size:13.5px}
       setCookie(token, 60 * 60 * 24 * 30);
       // A plain static request: the router answers 200 only if the cookie is right.
       const res = await fetch('/assets/pinsider-kit.css', { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' });
-      if (res.ok) { save({ fails: 0, until: 0 }); location.reload(); return; }
+      // The lock page is served with 200 too, so check the marker header, not just the status.
+      if (res.ok && res.headers.get('x-gate') !== 'locked') { save({ fails: 0, until: 0 }); location.reload(); return; }
       setCookie('', 0);
       const s = load();
       s.fails += 1;

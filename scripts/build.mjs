@@ -6,7 +6,9 @@
 //   The token is computed here at build time and lives only in the routing config.
 //   Agents send the same token as `Authorization: Bearer <token>` (any path) or
 //   `?key=<token>` (agent text files only).
-// - Every other request is answered with the small static lock page (401).
+// - Every other request is answered with the small static lock page. It is sent with
+//   status 200 and `X-Gate: locked`, because link-preview bots (Facebook, X, Slack)
+//   skip pages that answer 401 and would show no social preview.
 //
 // Usage: SITE_PASSWORD=... node scripts/build.mjs
 import { pbkdf2Sync, randomBytes } from 'node:crypto';
@@ -35,11 +37,26 @@ if (!/^[0-9a-f]{32,}$/i.test(salt)) {
 }
 const token = pbkdf2Sync(password, Buffer.from(salt, 'hex'), ITERATIONS, 32, 'sha256').toString('hex');
 
+// Absolute site URL for social previews (crawlers need absolute og:image URLs).
+// SITE_URL wins; on Vercel the production domain is used automatically.
+const siteUrl = (process.env.SITE_URL
+  || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')
+).replace(/\/+$/, '');
+if (siteUrl && !/^https?:\/\/[^\s"'<>]+$/.test(siteUrl)) {
+  console.error('SITE_URL must look like https://example.com');
+  process.exit(1);
+}
+if (!siteUrl) console.warn('No SITE_URL: social previews will use relative image URLs, which some apps ignore.');
+
 await rm(out, { recursive: true, force: true });
 await mkdir(join(out, 'static', '__gate'), { recursive: true });
 await cp(join(root, 'public'), join(out, 'static'), { recursive: true });
 
+const docs = join(out, 'static', 'index.html');
+await writeFile(docs, (await readFile(docs, 'utf8')).replaceAll('__SITE_URL__', siteUrl));
+
 const gate = (await readFile(join(root, 'gate', 'index.html'), 'utf8'))
+  .replaceAll('__SITE_URL__', siteUrl)
   .replaceAll('__SALT__', salt)
   .replaceAll('__ITERATIONS__', String(ITERATIONS))
   .replaceAll('__COOKIE__', COOKIE);
@@ -54,7 +71,8 @@ const common = {
 
 const AGENT_PATHS = '(?:llms\\.txt|llms-full\\.txt|assets/pinsider-kit\\.css)';
 const AGENT_FILES = `/${AGENT_PATHS}`;
-const PUBLIC_PATHS = '(?:favicon\\.ico)'; // served without a token so the lock page has its icon
+// Served without a token: the lock page's icon and the social preview image.
+const PUBLIC_PATHS = '(?:favicon\\.ico|og\\.png)';
 const cookieCred = { type: 'cookie', key: COOKIE, value: token };
 const headerCred = { type: 'header', key: 'authorization', value: `Bearer ${token}` };
 const queryCred = { type: 'query', key: 'key', value: token };
@@ -74,16 +92,14 @@ const config = {
       src: AGENT_FILES,
       missing: [cookieCred, headerCred, queryCred],
       dest: '/__gate/index.html',
-      status: 401,
-      headers: { ...common, 'Cache-Control': 'no-store' },
+      headers: { ...common, 'Cache-Control': 'no-store', 'X-Gate': 'locked' },
     },
     // Everything else (except the favicon): cookie or Bearer header only.
     {
       src: `/(?!(?:${AGENT_PATHS}|${PUBLIC_PATHS})$).*`,
       missing: [cookieCred, headerCred],
       dest: '/__gate/index.html',
-      status: 401,
-      headers: { ...common, 'Cache-Control': 'no-store' },
+      headers: { ...common, 'Cache-Control': 'no-store', 'X-Gate': 'locked' },
     },
 
     // Unlocked: serve files, never cached by shared caches.

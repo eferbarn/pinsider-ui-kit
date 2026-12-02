@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG image source</title>
+<!-- Source for public/og.png (1200×630). Render with: npm run og -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../public/assets/pinsider-kit.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background-color: #0b0b0d;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 0),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 0);
+    background-size: 48px 48px;
+  }
+  .glow { position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(38% 55% at 78% 46%, rgba(77,66,252,.34), transparent 70%),
+      radial-gradient(30% 40% at 18% 90%, rgba(100,90,255,.16), transparent 70%),
+      radial-gradient(18% 26% at 92% 12%, rgba(240,50,119,.10), transparent 70%); }
+  .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 560px 1fr; gap: 40px; height: 100%; padding: 64px 64px 56px; }
+  .brand { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+  .brand .mark { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(180deg,#645aff,#4d42fc); box-shadow: 0 0 0 6px rgba(77,66,252,.18), 0 10px 30px -8px rgba(77,66,252,.9); }
+  .brand .section { color: var(--brand-soft); font-weight: 600; }
+  .left { display: flex; flex-direction: column; }
+  h1 { margin: 64px 0 0; font-size: 62px; line-height: 1.06; letter-spacing: -.025em; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--brand-soft); }
+  .lead { margin: 22px 0 0; font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 500px; }
+  .foot { margin-top: auto; display: flex; gap: 10px; }
+  .foot .pd-pill { font-size: 13px; padding: 6px 10px; }
+
+  .right { position: relative; }
+  .stack { position: absolute; inset: 0; display: grid; align-content: center; gap: 14px; }
+  .pd-card { padding: 18px 20px; border-radius: 20px; }
+  .ramp { display: flex; height: 46px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .ramp > div { flex: 1; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .fig { display: grid; grid-template-columns: 1fr auto; align-items: end; }
+  .fig .v { font-family: var(--font-mono); font-size: 40px; font-weight: 700; color: var(--brand-tint); letter-spacing: -.01em; margin-top: 4px; }
+  .stats-spark { height: 46px; gap: 5px; }
+  .stats-spark__bar { width: 12px; }
+  .lb { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center; }
+  .av { width: 26px; height: 26px; border-radius: 999px; background: linear-gradient(135deg, #f5c46b, #201c5c); border: 1px solid var(--line-2); }
+  .who { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="left">
+      <div class="brand"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M7 21V3h7a6 6 0 010 12h-3"/></svg></span>Pinsider <span class="section">/UI Kit</span></div>
+      <h1>The Pinsider design system, <em>in one place</em></h1>
+      <p class="lead">Tokens, components, charts and page patterns, each rebuilt as working HTML.</p>
+      <div class="foot"><span class="pd-pill">Design system</span><span class="pd-pill pd-pill--muted">Private</span></div>
+    </div>
+
+    <div class="right">
+      <div class="stack">
+        <div class="pd-card pd-card--solid">
+          <div class="ramp"><div style="background:#201c5c"></div><div style="background:#4d42fc"></div><div style="background:#645aff"></div><div style="background:#8077ff"></div><div style="background:#bdb9ff"></div><div style="background:#17a781"></div><div style="background:#f5c46b"></div><div style="background:#f03277"></div></div>
+        </div>
+
+        <div class="pd-card pd-card--focus">
+          <div class="fig">
+            <div><div class="pd-caption">Volume traded</div><div class="v">$3.63M</div></div>
+            <span class="stats-spark"><span class="stats-spark__bar is-on" style="--h:35%"></span><span class="stats-spark__bar is-on" style="--h:55%"></span><span class="stats-spark__bar is-on" style="--h:72%"></span><span class="stats-spark__bar is-on" style="--h:100%;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.24) 0 2px,transparent 2px 4px)"></span></span>
+          </div>
+        </div>
+
+        <div class="pd-card pd-card--solid">
+          <div class="row" style="margin-bottom:14px">
+            <span class="pd-pill">Epoch 4</span><span class="pd-pill pd-pill--success">Final</span><span class="pd-pill pd-pill--new">Test epoch</span><span class="pd-pill amb-tag amb-tag--2">Sovereign</span>
+          </div>
+          <div class="row" style="margin-bottom:14px">
+            <span class="pd-tier pd-tier--s">S</span><span class="pd-tier pd-tier--a">A</span><span class="pd-tier pd-tier--b">B</span><span class="pd-tier pd-tier--c">C</span><span class="pd-tier pd-tier--d">D</span><span class="pd-tier pd-tier--e">E</span>
+          </div>
+          <div class="pd-row lb">
+            <span class="pd-rank">1</span><span class="who"><span class="av"></span>@creator</span><span class="pd-mono" style="font-size:14px">19.33%</span><b class="pd-mono" style="font-size:14px;color:var(--brand-tint)">$57.82</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
