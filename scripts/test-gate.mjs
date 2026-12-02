@@ -59,9 +59,8 @@ const gateHtml = await readFile(join(out, 'static', '__gate', 'index.html'), 'ut
 assert.ok(!/<meta name="robots"/i.test(gateHtml), 'lock page has no generic robots meta');
 const publicRoute = config.routes.find((r) => r.src === '/(?:favicon\\.ico|og\\.png|robots\\.txt)');
 assert.ok(publicRoute && !('X-Robots-Tag' in publicRoute.headers), 'public files have no noindex');
-const privateRoute = config.routes.find((r) => r.continue && r.headers['X-Robots-Tag']);
-assert.ok(privateRoute && matches(privateRoute, '/index.html') && !matches(privateRoute, '/og.png'), 'content is noindex, public files are not');
-assert.ok(!matches(privateRoute, '/__gate/index.html'), 'the rewritten lock page never gets noindex');
+// No route may add X-Robots-Tag: on Vercel later header routes also reach the lock page
+assert.ok(config.routes.every((r) => !r.headers || !('X-Robots-Tag' in r.headers)), 'no X-Robots-Tag in any route');
 const robots = await readFile(join(out, 'static', 'robots.txt'), 'utf8');
 assert.match(robots, /User-agent: TelegramBot\nAllow: \//);
 assert.match(robots, /User-agent: \*\nDisallow: \//);

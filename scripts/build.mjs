@@ -73,8 +73,10 @@ const AGENT_FILES = `/${AGENT_PATHS}`;
 // Served without a token: the lock page's icon, the social preview image and robots.txt.
 // None of these carry `noindex`: Telegram's preview bot skips (and remembers) noindex pages.
 const PUBLIC_PATHS = '(?:favicon\\.ico|og\\.png|robots\\.txt)';
-// The real content is never visible to crawlers anyway, but mark it noindex too.
-const PRIVATE = { ...common, 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'private, no-store' };
+// No X-Robots-Tag anywhere: on Vercel a later header route also applies to requests
+// the gate rewrote, so it would land on the lock page. Crawlers never get past the
+// gate, and the docs page carries its own robots meta tag.
+const PRIVATE = { ...common, 'Cache-Control': 'private, no-store' };
 const cookieCred = { type: 'cookie', key: COOKIE, value: token };
 const headerCred = { type: 'header', key: 'authorization', value: `Bearer ${token}` };
 const queryCred = { type: 'query', key: 'key', value: token };
@@ -106,10 +108,8 @@ const config = {
 
     // Public files: cacheable, no noindex.
     { src: `/${PUBLIC_PATHS}`, headers: { ...common, 'Cache-Control': 'public, max-age=3600' }, continue: true },
-    // Unlocked content: noindex, never cached by shared caches.
-    // Vercel also runs header routes against the rewritten lock page path, so skip
-    // /__gate/ here or the lock page would pick up noindex.
-    { src: `/(?!(?:${PUBLIC_PATHS}|__gate/.*)$).*`, headers: PRIVATE, continue: true },
+    // Unlocked content: never cached by shared caches.
+    { src: `/(?!${PUBLIC_PATHS}$).*`, headers: PRIVATE, continue: true },
     { handle: 'filesystem' },
   ],
 };
