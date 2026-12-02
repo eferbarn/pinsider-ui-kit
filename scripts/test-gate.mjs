@@ -46,6 +46,11 @@ for (const p of ['/', '/index.html', '/assets/docs.js', '/__gate/index.html', '/
 for (const p of ['/llms.txt', '/llms-full.txt', '/assets/pinsider-kit.css']) {
   assert.ok(matches(agentGate, p) && !matches(siteGate, p), `agent gate covers ${p}`);
 }
+// Only the favicon is public
+assert.ok(!matches(agentGate, '/favicon.ico') && !matches(siteGate, '/favicon.ico'), 'favicon is public');
+for (const p of ['/favicon.ico.html', '/favicon.icox', '/x/favicon.ico']) {
+  assert.ok(matches(siteGate, p), `site gate covers ${p}`);
+}
 
 // 4. No functions, no middleware in the output
 const entries = await readdir(out);

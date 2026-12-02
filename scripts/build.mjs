@@ -54,6 +54,7 @@ const common = {
 
 const AGENT_PATHS = '(?:llms\\.txt|llms-full\\.txt|assets/pinsider-kit\\.css)';
 const AGENT_FILES = `/${AGENT_PATHS}`;
+const PUBLIC_PATHS = '(?:favicon\\.ico)'; // served without a token so the lock page has its icon
 const cookieCred = { type: 'cookie', key: COOKIE, value: token };
 const headerCred = { type: 'header', key: 'authorization', value: `Bearer ${token}` };
 const queryCred = { type: 'query', key: 'key', value: token };
@@ -76,9 +77,9 @@ const config = {
       status: 401,
       headers: { ...common, 'Cache-Control': 'no-store' },
     },
-    // Everything else: cookie or Bearer header only.
+    // Everything else (except the favicon): cookie or Bearer header only.
     {
-      src: `/(?!${AGENT_PATHS}$).*`,
+      src: `/(?!(?:${AGENT_PATHS}|${PUBLIC_PATHS})$).*`,
       missing: [cookieCred, headerCred],
       dest: '/__gate/index.html',
       status: 401,
